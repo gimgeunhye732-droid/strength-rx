@@ -1,0 +1,1884 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>강점 처방전 · Strength Rx</title>
+<meta name="description" content="회사 이름 빼고, 내가 실제로 한 행동으로 내 강점 한 줄을 찾아보세요 · 강점스튜디오 뀨 (@ggyu.studio)">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="강점 처방전 · Strength Rx">
+<meta property="og:description" content="회사 이름 빼고, 내가 실제로 한 행동으로 내 강점 한 줄을 찾아보세요 · 강점스튜디오 뀨 (@ggyu.studio)">
+<meta property="og:url" content="https://gimgeunhye732-droid.github.io/strength-rx/">
+<meta property="og:image" content="https://gimgeunhye732-droid.github.io/strength-rx/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="강점 처방전">
+<meta name="theme-color" content="#6EA8D8">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<style>
+  /*
+    Look exploration (own-look.md):
+    1) A sunlit ceramic tile board with sticky notes (bright white/yellow grid)
+    2) A wooden library card catalog drawer (warm walnut & kraft index cards)
+    3) A sky-blue desk counter with a serrated thermal receipt ("내 일 명세서") & burgundy ink stamp
+    Chosen: #3 — matches the exact PDF cover of 강점스튜디오 뀨 (@ggyu.studio):
+    fresh sky-blue ground (#7BB5E0 -> #B2D6EE), crisp serrated paper receipt (#FFFDF9),
+    deep burgundy stamp ink (#4A1922). Ground is the clear sky blue itself, never flat white.
+    Dark mode dims the sky to twilight slate (#162433) with a soft dark paper ticket (#1F2E3E).
+  */
+
+  :root {
+    --sky-top: #6EA8D8;
+    --sky-bot: #AED3EE;
+    --paper: #FFFDF9;
+    --paper-soft: #F3F8FC;
+    --ink: #221A1B;
+    --ink-muted: #5A4E50;
+    --burgundy: #4A1922;
+    --burgundy-soft: #F6ECEE;
+    --blue-accent: #1E6FA8;
+    --blue-tint: #E4F2FC;
+    --line: #D8E2EA;
+    --line-dash: #B8C8D6;
+    --shadow: 0 14px 34px rgba(24, 52, 79, 0.16), 0 2px 6px rgba(24, 52, 79, 0.08);
+    --radius: 20px;
+    --safe-b: env(safe-area-inset-bottom, 0px);
+    --safe-t: env(safe-area-inset-top, 0px);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --sky-top: #111F2E;
+      --sky-bot: #1A3046;
+      --paper: #1D2A38;
+      --paper-soft: #243547;
+      --ink: #F2F5F8;
+      --ink-muted: #A9B8C7;
+      --burgundy: #E3A0AA;
+      --burgundy-soft: #3A2329;
+      --blue-accent: #68B8EE;
+      --blue-tint: #1E3A54;
+      --line: #324659;
+      --line-dash: #466079;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--ink);
+    background: linear-gradient(170deg, var(--sky-top) 0%, var(--sky-bot) 58%, var(--sky-bot) 100%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .app {
+    width: 100%;
+    max-width: 560px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: calc(14px + var(--safe-t)) 16px calc(98px + var(--safe-b));
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Top bar */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 36px;
+  }
+  .brand {
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(20, 45, 70, 0.22);
+    letter-spacing: -0.01em;
+  }
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pill-btn {
+    appearance: none;
+    border: 1.5px solid rgba(255,255,255,0.65);
+    background: rgba(255,255,255,0.22);
+    color: #fff;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 999px;
+    min-height: 34px;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    transition: transform .12s ease, background .15s ease;
+  }
+  .pill-btn:active { transform: scale(0.96); background: rgba(255,255,255,0.34); }
+
+  /* Progress */
+  .progress-wrap {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .progress-wrap.show { display: flex; }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .progress-track {
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.32);
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: var(--burgundy);
+    transition: width .32s cubic-bezier(.22, 1, .36, 1);
+  }
+  @media (prefers-color-scheme: dark) {
+    .progress-fill { background: #68B8EE; }
+  }
+
+  /* Step card */
+  .step {
+    display: none;
+    animation: slideIn .26s cubic-bezier(.22, 1, .36, 1);
+  }
+  .step.active { display: block; }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card {
+    background: var(--paper);
+    border-radius: var(--radius);
+    padding: 22px 18px;
+    box-shadow: var(--shadow);
+  }
+
+  /* Intro cover */
+  .cover-title {
+    margin: 2px 0 10px;
+    font-family: "Do Hyeon", "Pretendard", sans-serif;
+    font-size: 46px;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: #3E151C;
+  }
+  @media (prefers-color-scheme: dark) {
+    .cover-title { color: #F7F9FB; }
+  }
+  .cover-title .stamp-word {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 2px 12px 4px;
+    background: #4A1922;
+    color: #FFFDF9;
+    border-radius: 6px;
+    transform: rotate(-1deg);
+  }
+  @media (prefers-color-scheme: dark) {
+    .cover-title .stamp-word { background: #E3A0AA; color: #241014; }
+  }
+  .cover-sub {
+    margin: 0 0 18px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .cover-sub strong { color: var(--burgundy); font-weight: 800; }
+
+  /* Receipt ticket */
+  .receipt {
+    position: relative;
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 6px;
+    padding: 20px 18px 22px;
+    box-shadow: var(--shadow);
+    margin: 0 auto 14px;
+    border-top: 3px solid var(--burgundy);
+  }
+  .receipt::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -8px; height: 9px;
+    background:
+      linear-gradient(-45deg, transparent 6px, var(--paper) 0) 0 0 / 12px 9px repeat-x,
+      linear-gradient(45deg, transparent 6px, var(--paper) 0) 0 0 / 12px 9px repeat-x;
+  }
+  .receipt-head {
+    text-align: center;
+    font-size: 15px;
+    font-weight: 800;
+    padding-bottom: 12px;
+    border-bottom: 1.5px solid var(--line);
+    letter-spacing: -0.01em;
+  }
+  .receipt-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    font-size: 14.5px;
+  }
+  .receipt-row.bold {
+    font-weight: 800;
+    font-size: 15.5px;
+    padding: 10px 0 8px;
+  }
+  .receipt-divider {
+    border-top: 1.5px dashed var(--line-dash);
+    margin: 6px 0;
+  }
+  .receipt-divider.solid { border-top-style: solid; }
+  .receipt-num {
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+    font-weight: 700;
+  }
+
+  .step-ribbon {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: var(--burgundy);
+    color: var(--paper);
+    font-size: 12px;
+    font-weight: 800;
+  }
+  @media (prefers-color-scheme: dark) {
+    .step-num { background: #E3A0AA; color: #241014; }
+  }
+  .step-ref {
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+
+  .h2 {
+    margin: 0 0 6px;
+    font-family: "Do Hyeon", "Pretendard", sans-serif;
+    font-size: 27px;
+    line-height: 1.18;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .lead {
+    margin: 0 0 18px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-muted);
+  }
+
+  /* Intro steps preview */
+  .mini-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 22px;
+  }
+  .mini-step {
+    background: rgba(255,255,255,0.72);
+    border-radius: 14px;
+    padding: 11px 10px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #2A1E20;
+  }
+  @media (prefers-color-scheme: dark) {
+    .mini-step { background: rgba(29, 42, 56, 0.85); color: #F2F5F8; }
+  }
+  .mini-step b {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 3px;
+    color: var(--burgundy);
+  }
+
+  /* Inputs */
+  .field { margin-bottom: 16px; }
+  .field:last-child { margin-bottom: 0; }
+  .label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  .hint {
+    display: block;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    margin: -3px 0 7px;
+    line-height: 1.45;
+  }
+  input[type="text"], textarea {
+    width: 100%;
+    appearance: none;
+    border: 1.5px solid var(--line);
+    background: var(--paper-soft);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 15.5px;
+    line-height: 1.5;
+    padding: 12px 13px;
+    border-radius: 12px;
+    transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+    resize: vertical;
+  }
+  input[type="text"]:focus, textarea:focus {
+    outline: none;
+    border-color: var(--blue-accent);
+    background: var(--paper);
+    box-shadow: 0 0 0 3px var(--blue-tint);
+  }
+  textarea { min-height: 76px; }
+  textarea.tall { min-height: 92px; }
+  .field.star-field input, .field.star-field textarea {
+    background: var(--blue-tint);
+    border-color: rgba(30, 111, 168, 0.35);
+  }
+  .field.star-field input:focus, .field.star-field textarea:focus {
+    background: var(--paper);
+    border-color: var(--blue-accent);
+  }
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 10px;
+  }
+  @media (max-width: 390px) {
+    .row-2 { grid-template-columns: 1fr; }
+  }
+
+  /* Check options (Step 2) */
+  .check-count {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--blue-accent);
+    background: var(--blue-tint);
+    padding: 5px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .check-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    text-align: left;
+    border: 1.5px solid var(--line);
+    background: var(--paper-soft);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 600;
+    padding: 12px 13px;
+    border-radius: 13px;
+    min-height: 48px;
+    cursor: pointer;
+    transition: transform .1s ease, border-color .15s ease, background .15s ease;
+  }
+  .check-item:active { transform: scale(0.985); }
+  .check-box {
+    flex: 0 0 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: 2px solid var(--line-dash);
+    background: var(--paper);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: transparent;
+    font-size: 13px;
+    font-weight: 900;
+    transition: all .15s ease;
+  }
+  .check-item.on {
+    border-color: var(--burgundy);
+    background: var(--burgundy-soft);
+  }
+  .check-item.on .check-box {
+    border-color: var(--burgundy);
+    background: var(--burgundy);
+    color: var(--paper);
+  }
+  @media (prefers-color-scheme: dark) {
+    .check-item.on .check-box { color: #241014; }
+  }
+
+  /* Step 3: recalled phrases checked on Step 2 */
+  .picked-recall {
+    margin: 0 0 16px;
+    padding: 12px 13px;
+    border-radius: 13px;
+    background: var(--burgundy-soft);
+    border: 1.5px dashed rgba(74, 25, 34, 0.28);
+  }
+  @media (prefers-color-scheme: dark) {
+    .picked-recall { border-color: rgba(227, 160, 170, 0.35); }
+  }
+  .picked-recall-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--burgundy);
+    margin: 0 0 8px;
+  }
+  .picked-recall-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .picked-chip {
+    appearance: none;
+    border: 1.5px solid var(--burgundy);
+    background: var(--paper);
+    color: var(--burgundy);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 7px 11px;
+    border-radius: 999px;
+    min-height: 36px;
+    cursor: pointer;
+    transition: transform .1s ease, background .15s ease, color .15s ease;
+  }
+  .picked-chip:active, .picked-chip.active {
+    background: var(--burgundy);
+    color: var(--paper);
+  }
+  @media (prefers-color-scheme: dark) {
+    .picked-chip:active, .picked-chip.active { color: #241014; }
+  }
+  .picked-recall-empty {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+
+  /* Compare box (Step 4) */
+  .compare-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .cmp-box {
+    padding: 11px 12px;
+    border-radius: 12px;
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+  .cmp-box.bad {
+    background: var(--paper-soft);
+    color: var(--ink-muted);
+    border: 1px solid var(--line);
+  }
+  .cmp-box.bad b {
+    display: block;
+    font-size: 13px;
+    margin-top: 4px;
+    text-decoration: line-through;
+    color: var(--ink-muted);
+  }
+  .cmp-box.good {
+    background: #4A1922;
+    color: #FFFDF9;
+  }
+  .cmp-box.good b {
+    display: block;
+    font-size: 13px;
+    margin-top: 4px;
+    font-weight: 800;
+  }
+  @media (prefers-color-scheme: dark) {
+    .cmp-box.good { background: #E3A0AA; color: #241014; }
+  }
+
+  /* Verb chips */
+  .chips-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin: 0 0 8px;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 16px;
+  }
+  .chip {
+    appearance: none;
+    border: 1.5px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 999px;
+    min-height: 38px;
+    cursor: pointer;
+    transition: transform .1s ease, background .15s ease, border-color .15s ease;
+  }
+  .chip:active { transform: scale(0.95); background: var(--blue-tint); border-color: var(--blue-accent); }
+
+  .tip-box {
+    margin-top: 14px;
+    background: var(--blue-tint);
+    border-radius: 12px;
+    padding: 12px 13px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  /* Live sentence preview (Step 5) */
+  .sentence-card {
+    margin: 14px 0 16px;
+    padding: 18px 16px;
+    border-radius: 14px;
+    border: 2px solid var(--burgundy);
+    background: var(--paper);
+  }
+  .sentence-card .s-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--burgundy);
+    margin-bottom: 8px;
+  }
+  .sentence-card .s-body {
+    font-size: 17px;
+    line-height: 1.65;
+    font-weight: 700;
+    word-break: keep-all;
+  }
+  .slot {
+    display: inline;
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: var(--blue-tint);
+    color: var(--blue-accent);
+  }
+  .slot.empty {
+    background: var(--paper-soft);
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+
+  /* Result card */
+  .result-hero {
+    background: #4A1922;
+    color: #FFFDF9;
+    border-radius: 16px;
+    padding: 20px 18px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  @media (prefers-color-scheme: dark) {
+    .result-hero { background: #3A161D; color: #FFF8F9; }
+  }
+  .result-hero .r-kicker {
+    font-size: 12.5px;
+    opacity: 0.85;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .result-hero .r-sentence {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 800;
+    word-break: keep-all;
+  }
+
+  .summary-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 12px 0 4px;
+  }
+  .sum-item {
+    border-top: 1px dashed var(--line-dash);
+    padding-top: 9px;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .sum-item:first-child { border-top: 0; padding-top: 0; }
+  .sum-k {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin-bottom: 2px;
+  }
+  .sum-v {
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .btn-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 14px;
+  }
+  .btn {
+    width: 100%;
+    appearance: none;
+    border: 0;
+    border-radius: 14px;
+    padding: 14px 16px;
+    min-height: 50px;
+    font-family: inherit;
+    font-size: 15.5px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform .1s ease, opacity .15s ease;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary {
+    background: var(--burgundy);
+    color: var(--paper);
+  }
+  @media (prefers-color-scheme: dark) {
+    .btn-primary { background: #E3A0AA; color: #241014; }
+  }
+  .btn-secondary {
+    background: var(--blue-tint);
+    color: var(--blue-accent);
+  }
+  .btn-ghost {
+    background: var(--paper-soft);
+    color: var(--ink-muted);
+    border: 1.5px solid var(--line);
+  }
+
+  /* Bottom navigation dock */
+  .dock {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    padding: 10px 16px calc(12px + var(--safe-b));
+    background: linear-gradient(180deg, rgba(174, 211, 238, 0) 0%, rgba(174, 211, 238, 0.92) 32%, rgba(174, 211, 238, 0.98) 100%);
+    z-index: 20;
+  }
+  @media (prefers-color-scheme: dark) {
+    .dock {
+      background: linear-gradient(180deg, rgba(26, 48, 70, 0) 0%, rgba(26, 48, 70, 0.92) 32%, rgba(26, 48, 70, 0.98) 100%);
+    }
+  }
+  .dock-inner {
+    max-width: 560px;
+    margin: 0 auto;
+    display: flex;
+    gap: 10px;
+  }
+  .dock .btn-back { flex: 0 0 96px; }
+  .dock .btn-next { flex: 1; }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(88px + var(--safe-b));
+    transform: translateX(-50%) translateY(16px);
+    background: rgba(24, 20, 21, 0.92);
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+    z-index: 60;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Modal (example & confirm reset) */
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(18, 30, 44, 0.56);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 50;
+    padding: 16px 12px calc(16px + var(--safe-b));
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    width: 100%;
+    max-width: 520px;
+    max-height: 84vh;
+    overflow-y: auto;
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 22px;
+    padding: 20px 18px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.32);
+  }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .modal-head h3 {
+    margin: 0;
+    font-family: "Do Hyeon", "Pretendard", sans-serif;
+    font-size: 22px;
+    font-weight: 400;
+  }
+  .ex-box {
+    border: 1px solid var(--line);
+    background: var(--paper-soft);
+    border-radius: 11px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    font-size: 13.5px;
+    line-height: 1.48;
+  }
+  .ex-box b {
+    display: block;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    margin-bottom: 2px;
+  }
+  .ex-box.accent {
+    background: var(--blue-tint);
+    border-color: rgba(30, 111, 168, 0.35);
+  }
+  .ex-final {
+    background: #4A1922;
+    color: #FFFDF9;
+    border-radius: 14px;
+    padding: 15px 14px;
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 1.5;
+    font-weight: 700;
+  }
+
+  .privacy-box {
+    margin-top: 14px;
+    background: var(--blue-tint);
+    border-radius: 14px;
+    padding: 14px 13px;
+  }
+  .privacy-box p {
+    margin: 0 0 10px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .footer-mark {
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.88);
+    margin-top: 4px;
+  }
+
+  .hidden-copy {
+    position: fixed;
+    left: -9999px;
+    top: 0;
+    opacity: 0;
+  }
+
+  @media (min-width: 720px) {
+    .app { padding-top: 28px; }
+    .card { padding: 28px 26px; }
+    .check-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">강점스튜디오 뀨 · @ggyu.studio</div>
+    <div class="top-actions">
+      <button type="button" class="pill-btn" id="openExampleBtn">예시 보기</button>
+      <button type="button" class="pill-btn" id="resetOpenBtn">처음부터</button>
+    </div>
+  </header>
+
+  <div class="progress-wrap" id="progressWrap">
+    <div class="progress-meta">
+      <span id="progressLabel">1단계 · 편하게 소개</span>
+      <span id="progressPct">1 / 5</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <!-- Step 0: Intro -->
+  <section class="step active" data-step="0">
+    <h1 class="cover-title"><span style="font-size:20px; font-family:'JetBrains Mono','Pretendard',monospace; letter-spacing:0.12em; display:block; margin-bottom:4px; opacity:0.85;">STRENGTH Rx</span>강점 <span class="stamp-word">처방전</span></h1>
+    <p class="cover-sub">‘판매’ 한 단어도 나눠 보면 여러 가지 일이에요.<br>하나씩 나누다 보면 <strong>내 강점</strong> 한 줄이 남습니다.</p>
+
+    <div class="receipt">
+      <div class="receipt-head">내 일 명세서</div>
+      <div class="receipt-row bold"><span>판매</span><span class="receipt-num">12년</span></div>
+      <div class="receipt-divider"></div>
+      <div class="receipt-row"><span>먼저 묻기</span><span class="receipt-num">1</span></div>
+      <div class="receipt-row"><span>끝까지 듣기</span><span class="receipt-num">1</span></div>
+      <div class="receipt-row"><span>골라 주기</span><span class="receipt-num">1</span></div>
+      <div class="receipt-row"><span>쉽게 설명하기</span><span class="receipt-num">1</span></div>
+      <div class="receipt-row"><span>기억해 두기</span><span class="receipt-num">1</span></div>
+      <div class="receipt-divider solid"></div>
+      <div class="receipt-row bold"><span>합계</span><span>다섯 가지</span></div>
+    </div>
+
+    <div class="mini-steps">
+      <div class="mini-step"><b>1 장면 꺼내기</b>누가 나에게 부탁했던 일</div>
+      <div class="mini-step"><b>2 내가 한 행동 적기</b>그때 실제로 한 일 세 가지</div>
+      <div class="mini-step"><b>3 한 줄로 정리하기</b>누구한테 도움이 될까</div>
+    </div>
+
+    <p class="footer-mark" style="margin-top:18px;">비워 두는 칸이 있어도 괜찮아요 · 폰에서 톡톡 채우면 돼요</p>
+  </section>
+
+  <!-- Step 1: Intro fields (PDF 1/5) -->
+  <section class="step" data-step="1">
+    <div class="card">
+      <div class="step-ribbon">
+        <span class="step-num">소개</span>
+        <span class="step-ref">소책자 1장 네 칸 노트 연동</span>
+      </div>
+      <h2 class="h2">먼저, 편하게 소개해 주세요</h2>
+      <p class="lead">비워 두신 칸이 있어도 괜찮아요. 어려운 칸은 저랑 같이 채우면 됩니다.</p>
+
+      <div class="row-2">
+        <div class="field">
+          <label class="label" for="f_job">어떤 일을 하시나요?</label>
+          <input id="f_job" type="text" placeholder="예) 사무직, 판매, 디자인">
+        </div>
+        <div class="field">
+          <label class="label" for="f_years">몇 년 하셨나요?</label>
+          <input id="f_years" type="text" placeholder="예) 8년">
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="label" for="f_oneliner">회사 이름과 직함을 빼고, 하시는 일을 한 줄로 적어 주세요</label>
+        <input id="f_oneliner" type="text" placeholder="예) 팀 서류랑 일정 챙기는 일">
+      </div>
+
+      <div class="field">
+        <label class="label" for="f_worry">요즘 제일 큰 고민, 친한 친구에게 말한다면 뭐라고 하시겠어요?</label>
+        <span class="hint">말투 그대로 적어 주세요</span>
+        <textarea id="f_worry" placeholder="예) 나 할 줄 아는 게 엑셀뿐이야"></textarea>
+      </div>
+
+      <div class="field">
+        <label class="label" for="f_goal">이 결과로 어떤 고민이 해결되면 제일 좋으시겠어요?</label>
+        <textarea id="f_goal" placeholder="예) 내 경험에서 강점 하나만 선명하게 찾고 싶어요"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 2: Check phrases (PDF 2/5 top) -->
+  <section class="step" data-step="2">
+    <div class="card">
+      <div class="step-ribbon">
+        <span class="step-num">1. 장면 꺼내기</span>
+        <span class="step-ref">들어 보신 말 체크</span>
+      </div>
+      <h2 class="h2">들어 보신 말에 모두 체크해 주세요</h2>
+      <p class="lead">강점은 내가 자신 있는 일보다, 남이 나에게 부탁한 일에서 찾기 쉬워요.</p>
+
+      <div class="check-count" id="phraseCount">0개 선택했어요</div>
+      <div class="check-grid" id="phraseGrid"></div>
+    </div>
+  </section>
+
+  <!-- Step 3: Scene detail (PDF 2/5 bottom) -->
+  <section class="step" data-step="3">
+    <div class="card">
+      <div class="step-ribbon">
+        <span class="step-num">1. 장면 꺼내기</span>
+        <span class="step-ref">소책자 2장 · 장면 하나</span>
+      </div>
+      <h2 class="h2">제일 먼저 떠오르는 장면 하나를 들려주세요</h2>
+      <p class="lead">예) 지난달, 옆 팀 동료가 발표 전날 자료 순서를 봐 달라고 했다</p>
+
+      <div class="picked-recall" id="pickedRecall"></div>
+
+      <div class="row-2">
+        <div class="field">
+          <label class="label" for="f_when">언제, 어디서였나요?</label>
+          <input id="f_when" type="text" placeholder="예) 지난달, 회사 회의실">
+        </div>
+        <div class="field">
+          <label class="label" for="f_who">누가 부탁했나요?</label>
+          <input id="f_who" type="text" placeholder="예) 옆 팀 동료">
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="label" for="f_request">어떤 부탁이었나요?</label>
+        <textarea id="f_request" class="tall" placeholder="예) 발표 전날 “순서 좀 봐 줘”라고 했다"></textarea>
+      </div>
+
+      <div class="field">
+        <label class="label" for="f_why">왜 나에게 부탁했을까요?</label>
+        <span class="hint">예) 내가 말을 정리해 준다고 느낀 듯</span>
+        <textarea id="f_why" placeholder="편하게 추측해 적어 보세요"></textarea>
+      </div>
+
+      <div class="field">
+        <label class="label" for="f_fun">힘들었는데 신났던 일은요?</label>
+        <span class="hint">예) 행사 전날 순서를 다시 짠 일</span>
+        <textarea id="f_fun" placeholder="바빴지만 의외로 재밌었던 순간"></textarea>
+      </div>
+
+      <div class="tip-box">
+        회사 일에서 떠오르지 않으면 가족, 친구, 모임에서 받은 부탁도 좋아요. 그분께 “그때 왜 나한테 물어봤어?” 하고 여쭤보셔도 됩니다.
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 4: Actions breakdown (PDF 3/5) -->
+  <section class="step" data-step="4">
+    <div class="card">
+      <div class="step-ribbon">
+        <span class="step-num">2. 내가 한 행동 적기</span>
+        <span class="step-ref">소책자 3장, 5장</span>
+      </div>
+      <h2 class="h2">‘잘했다’ 말고, 손·입이 실제로 한 일만 적어요</h2>
+      <p class="lead">“잘했어요”라고만 하면 무슨 일인지 안 보여요. “그때 뭐 했어?”에 답하듯 적으면 내 강점이 바로 튀어나와요!</p>
+
+      <div class="compare-pair">
+        <div class="cmp-box bad">이렇게 쓰면 애매해요 ❌<b>손님 응대를 잘했다</b></div>
+        <div class="cmp-box good">이렇게 쓰면 딱 보여요 ⭕<b>“언제 쓰실 건지” 먼저 물어봤다</b></div>
+      </div>
+
+      <p class="chips-label">말이 안 떠오르면 아래 버튼을 눌러 칸에 쏙 넣어 보세요</p>
+      <div class="chips" id="verbChips"></div>
+
+      <div class="field">
+        <label class="label" for="f_act1">① 제일 먼저 뭐 했나요?</label>
+        <span class="hint">시작할 때 내가 처음 꺼낸 말이나 첫 행동</span>
+        <input id="f_act1" type="text" class="act-target" placeholder="예) 발표 듣는 사람이 누구인지 먼저 물어봤다">
+      </div>
+      <div class="field">
+        <label class="label" for="f_act2">② 그다음엔 뭐 했나요?</label>
+        <span class="hint">중간에 정리하거나 줄이거나 바꾼 행동</span>
+        <input id="f_act2" type="text" class="act-target" placeholder="예) 12장짜리 자료를 6장으로 확 줄였다">
+      </div>
+      <div class="field">
+        <label class="label" for="f_act3">③ 마지막엔 뭐 했나요?</label>
+        <span class="hint">끝낼 때 확인하거나 마무리로 챙긴 행동</span>
+        <input id="f_act3" type="text" class="act-target" placeholder="예) 제일 중요한 결론을 맨 앞으로 옮겼다">
+      </div>
+
+      <div class="field star-field">
+        <label class="label" for="f_star">★ 셋 중에 남들은 어려워하는데 나는 덜 힘들었던 것</label>
+        <span class="hint">다음 단계 ‘내 강점 한 문장’에 그대로 들어가요</span>
+        <textarea id="f_star" class="act-target" placeholder="예) 할 말을 고르고 순서를 잡는 일"></textarea>
+      </div>
+
+      <div class="field">
+        <label class="label" for="f_other">전혀 다른 자리에서도 비슷하게 하신 적이 있나요?</label>
+        <span class="hint">예) 동생 자기소개서를 봐 줄 때도 제일 중요한 문장부터 골랐다</span>
+        <textarea id="f_other" placeholder="한 번이면 습관일 수 있지만, 두 번 나오면 내 방식일 가능성이 커요"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 5: One sentence (PDF 4/5) -->
+  <section class="step" data-step="5">
+    <div class="card">
+      <div class="step-ribbon">
+        <span class="step-num">3. 한 줄로 정리하기</span>
+        <span class="step-ref">소책자 부록</span>
+      </div>
+      <h2 class="h2">이제 나를 소개하는 딱 한 줄을 만들어요!</h2>
+      <p class="lead">어렵게 새로 쓸 필요 없어요. 아래 두 칸만 채우면 한 줄이 자동으로 완성돼요.</p>
+
+      <div class="field">
+        <label class="label" for="f_target">누구한테 제일 도움이 될까요?</label>
+        <span class="hint">어려워하는 사람 딱 한 명만 떠올려 보세요 · 예) 발표가 처음이라 막막한 사람</span>
+        <input id="f_target" type="text" placeholder="예) 발표가 처음인 회사 동기">
+      </div>
+
+      <div class="field">
+        <label class="label" for="f_pain">그 사람은 뭐 때문에 힘들어할까요?</label>
+        <span class="hint">내가 도와주기 전 모습이에요 · 예) 어디서부터 말해야 할지 모른다</span>
+        <input id="f_pain" type="text" placeholder="예) 하고 싶은 말은 많은데 정리가 안 된다">
+      </div>
+
+      <div class="sentence-card">
+        <div class="s-title">내가 만든 한 줄 미리보기</div>
+        <div class="s-body" id="liveSentence"></div>
+      </div>
+
+      <p class="chips-label">마지막 확인 3가지 (다 맞는지 톡 눌러 보세요)</p>
+      <div class="check-grid" id="selfCheckGrid" style="grid-template-columns:1fr;"></div>
+    </div>
+  </section>
+
+  <!-- Step 6: Result Receipt Card -->
+  <section class="step" data-step="6">
+    <div class="result-hero">
+      <div class="r-kicker" id="resultKicker">내 강점 한 문장이 완성됐어요</div>
+      <div class="r-sentence" id="resultSentence"></div>
+    </div>
+
+    <div class="receipt">
+      <div class="receipt-head">Strength Rx · 강점 처방전 결과표</div>
+      <div class="summary-list" id="summaryList"></div>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <div class="label" style="margin-bottom:8px;">다 쓰셨으면 보내 주세요</div>
+      <div class="privacy-box" style="margin-top:0;">
+        <p>결과 이미지를 저장하거나 복사해서 인스타 DM <b>@ggyu.studio</b>로 보내 주시면 근혜뀨가 확인해 드려요. 회사 내부 이야기는 가리고 보내 주세요.</p>
+        <div class="check-grid" id="privacyGrid" style="grid-template-columns:1fr;"></div>
+      </div>
+
+      <div class="btn-stack">
+        <button type="button" class="btn btn-primary" id="saveImgBtn">보내기</button>
+      </div>
+      <div id="imgPreviewWrap" style="display:none; margin-top:14px;">
+        <span class="hint" style="margin-top:0;">공유창이 안 뜨면 아래 이미지를 꾹 눌러 ‘사진에 저장’ 또는 ‘공유’를 눌러 보내 주세요.</span>
+        <img id="imgPreview" alt="강점 처방전 결과 이미지" style="width:100%; border-radius:14px; border:1.5px solid var(--line); display:block;">
+      </div>
+      <p class="lead" style="margin:12px 0 0; font-size:12.5px; text-align:center;">누르면 인스타 스토리용(9:16) 이미지가 만들어져서 카톡·스토리에 바로 올릴 수 있어요.</p>
+    </div>
+  </section>
+</div>
+
+<!-- Bottom nav dock -->
+<div class="dock" id="dock">
+  <div class="dock-inner">
+    <button type="button" class="btn btn-ghost btn-back" id="prevBtn" style="display:none;">이전</button>
+    <button type="button" class="btn btn-primary btn-next" id="nextBtn">시작하기</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">복사했어요!</div>
+
+<!-- Example Modal (PDF 5/5) -->
+<div class="modal-bg" id="exampleModal" role="dialog" aria-modal="true" aria-labelledby="exTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="exTitle">다 채우면 이렇게 돼요</h3>
+      <button type="button" class="chip" id="closeExampleBtn" style="min-height:36px;">닫기</button>
+    </div>
+    <p class="lead" style="margin-bottom:12px;">사무직 8년 차 이야기예요. 이해를 돕기 위해 만든 가상 사례입니다.</p>
+    <div class="ex-box"><b>회사 이름 빼고 하는 일</b>팀 서류랑 일정 챙기는 일</div>
+    <div class="ex-box"><b>친구에게 말한다면</b>“나 할 줄 아는 게 엑셀뿐이야”</div>
+    <div class="ex-box"><b>1. 장면</b>옆 팀 동료가 발표 전날 “순서 좀 봐 줘”라고 했다</div>
+    <div class="ex-box"><b>왜 나에게 부탁했을까</b>회의 때 내가 정리해서 말해 주는 걸 봤다고 한다</div>
+    <div class="ex-box"><b>2. 동작</b>제일 먼저, 발표를 듣는 사람이 누구인지 물었다<br>그다음에, 열두 장을 여섯 장으로 줄였다<br>마지막에, 결론을 앞으로 옮겼다</div>
+    <div class="ex-box accent"><b>★ 남들은 어려워하는데 나는 덜 힘들었던 것</b>할 말을 고르고 순서를 잡는 것</div>
+    <div class="ex-box"><b>다른 자리에서도</b>동생 자기소개서를 볼 때도 제일 중요한 문장을 맨 위로 올렸다</div>
+    <div class="ex-box"><b>3. 필요한 사람 / 그 사람의 어려움</b>발표 자료를 처음 만드는 사람 / 어디서부터 말할지 모른다</div>
+    <div class="ex-final">‘사무직 8년’이 이렇게 바뀌었어요<br>나는 할 말을 고르고 순서를 잡는 일로, 발표 자료를 처음 만드는 사람의 ‘어디서부터 말할지 모르는’ 어려움을 덜어 줄 수 있습니다.</div>
+  </div>
+</div>
+
+<!-- Reset Modal -->
+<div class="modal-bg" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="resetTitle">처음부터 다시 쓸까요?</h3>
+    </div>
+    <p class="lead" style="margin-bottom:16px;">지금까지 적은 내용과 체크 표시가 모두 지워져요.</p>
+    <div style="display:flex; gap:9px;">
+      <button type="button" class="btn btn-ghost" id="resetCancelBtn">취소</button>
+      <button type="button" class="btn btn-primary" id="resetConfirmBtn">지우고 시작</button>
+    </div>
+  </div>
+</div>
+
+<textarea class="hidden-copy" id="copyHelper" aria-hidden="true" readonly></textarea>
+
+<script>
+(function () {
+  var PHRASES = [
+    '“이거 어떻게 하는 거야?”',
+    '“둘 중에 뭐가 나아?”',
+    '“이상한 데 없는지 좀 봐 줘”',
+    '“네가 정리 좀 해 주라”',
+    '“나 대신 말 좀 해 줘”',
+    '“저분은 네가 맡아 줄래?”',
+    '“내 얘기 좀 들어 봐”',
+    '“새로 온 사람 좀 챙겨 줘”',
+    '“순서 좀 짜 줘”',
+    '“급한데 이것부터 될까?”'
+  ];
+
+  var VERBS = [
+    '묻다', '듣다', '고르다', '줄이다', '비교하다', '순서를 잡다',
+    '쉽게 풀어 말하다', '확인하다', '기억하다', '달래다', '미리 챙기다', '고쳐 주다'
+  ];
+
+  var SELF_CHECKS = [
+    '‘잘해요·도와줘요’ 대신, 내가 실제로 한 행동이 들어 있나요?',
+    '이 문장을 읽으면 얼굴이 딱 떠오르는 사람이 한 명 있나요?',
+    '내 일을 모르는 친구한테 말해 줘도 “아, 그거!” 하고 알아들을까요?'
+  ];
+
+  var PRIVACY_OPTS = [
+    '근혜뀨만 봐 주세요.',
+    '유튜브 영상에서 다뤄도 좋아요. (이름, 회사, 얼굴은 가리고, 올리기 전에 다시 여쭤볼게요)'
+  ];
+
+  var FIELD_IDS = [
+    'f_job', 'f_years', 'f_oneliner', 'f_worry', 'f_goal',
+    'f_when', 'f_who', 'f_request', 'f_why', 'f_fun',
+    'f_act1', 'f_act2', 'f_act3', 'f_star', 'f_other',
+    'f_target', 'f_pain'
+  ];
+
+  var STEP_LABELS = {
+    1: '1단계 · 편하게 소개',
+    2: '2단계 · 들어 본 말 체크',
+    3: '3단계 · 장면 하나 꺼내기',
+    4: '4단계 · 내가 한 행동 적기',
+    5: '5단계 · 내 소개 한 줄 만들기'
+  };
+
+  var PREFIX = 'ggyu_exp_v1_';
+  var TOTAL_INPUT_STEPS = 5;
+  var currentStep = 0;
+  var lastActField = null;
+
+  // Safe storage helpers (each item has its own key; write ONLY on user input)
+  function lsGet(key) {
+    try { return window.localStorage.getItem(PREFIX + key); } catch (e) { return null; }
+  }
+  function lsSet(key, val) {
+    try { window.localStorage.setItem(PREFIX + key, val); } catch (e) {}
+  }
+  function lsRemove(key) {
+    try { window.localStorage.removeItem(PREFIX + key); } catch (e) {}
+  }
+
+  function showToast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+
+  function hasFinalConsonant(word) {
+    if (!word) return false;
+    var trimmed = word.trim();
+    if (!trimmed) return false;
+    var ch = trimmed.charCodeAt(trimmed.length - 1);
+    if (ch < 0xAC00 || ch > 0xD7A3) return false;
+    var jong = (ch - 0xAC00) % 28;
+    return jong !== 0 && jong !== 8; // 8 is ㄹ -> 로
+  }
+
+  function roParticle(word) {
+    if (!word || !word.trim()) return '(으)로';
+    return hasFinalConsonant(word) ? '으로' : '로';
+  }
+
+  // Build check grids safely with DOM APIs (textContent only)
+  function buildCheckList(containerId, items, keyPrefix, onChange) {
+    var wrap = document.getElementById(containerId);
+    wrap.textContent = '';
+    items.forEach(function (label, idx) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'check-item';
+      btn.dataset.key = keyPrefix + idx;
+      var box = document.createElement('span');
+      box.className = 'check-box';
+      box.textContent = '✓';
+      var txt = document.createElement('span');
+      txt.textContent = label;
+      btn.appendChild(box);
+      btn.appendChild(txt);
+
+      if (lsGet(keyPrefix + idx) === '1') btn.classList.add('on');
+
+      btn.addEventListener('click', function () {
+        var nextOn = !btn.classList.contains('on');
+        btn.classList.toggle('on', nextOn);
+        lsSet(keyPrefix + idx, nextOn ? '1' : '0');
+        if (onChange) onChange();
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
+  function updatePhraseCount() {
+    var n = 0;
+    for (var i = 0; i < PHRASES.length; i++) {
+      if (lsGet('phrase_' + i) === '1') n++;
+    }
+    document.getElementById('phraseCount').textContent = n + '개 선택했어요';
+    renderPickedPhrases();
+  }
+
+  function renderPickedPhrases() {
+    var wrap = document.getElementById('pickedRecall');
+    if (!wrap) return;
+    wrap.textContent = '';
+
+    var picked = [];
+    for (var i = 0; i < PHRASES.length; i++) {
+      if (lsGet('phrase_' + i) === '1') picked.push(PHRASES[i]);
+    }
+
+    if (!picked.length) {
+      var p = document.createElement('p');
+      p.className = 'picked-recall-empty';
+      p.textContent = '앞 페이지에서 체크한 말이 아직 없어요. 그냥 생각나는 부탁 하나만 적어 보세요!';
+      wrap.appendChild(p);
+      return;
+    }
+
+    var title = document.createElement('div');
+    title.className = 'picked-recall-title';
+    title.textContent = '앞 페이지에서 내가 고른 말만 모아 왔어요 (누르면 아래에 쏙 들어가요)';
+    wrap.appendChild(title);
+
+    var chips = document.createElement('div');
+    chips.className = 'picked-recall-chips';
+    picked.forEach(function (phrase) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'picked-chip';
+      b.textContent = phrase;
+      b.addEventListener('click', function () {
+        var all = chips.querySelectorAll('.picked-chip');
+        all.forEach(function (el) { el.classList.remove('active'); });
+        b.classList.add('active');
+        var req = document.getElementById('f_request');
+        if (!req.value.trim()) {
+          req.value = phrase + ' 하고 부탁받았던 때';
+          lsSet('f_request', req.value);
+          req.focus();
+          showToast('어떤 부탁이었는지 칸에 넣어 뒀어요!');
+        } else {
+          showToast('이 말이 떠오르는 장면으로 적어 보세요!');
+        }
+      });
+      chips.appendChild(b);
+    });
+    wrap.appendChild(chips);
+  }
+
+  function buildVerbChips() {
+    var wrap = document.getElementById('verbChips');
+    VERBS.forEach(function (verb) {
+      var c = document.createElement('button');
+      c.type = 'button';
+      c.className = 'chip';
+      c.textContent = verb;
+      c.addEventListener('click', function () {
+        var target = lastActField || firstEmptyActField() || document.getElementById('f_act1');
+        var cur = target.value.trim();
+        target.value = cur ? (cur + ', ' + verb) : verb;
+        lsSet(target.id, target.value);
+        target.focus();
+        updateLiveSentence();
+        showToast('“' + verb + '” 넣었어요');
+      });
+      wrap.appendChild(c);
+    });
+  }
+
+  function firstEmptyActField() {
+    var ids = ['f_act1', 'f_act2', 'f_act3', 'f_star'];
+    for (var i = 0; i < ids.length; i++) {
+      var el = document.getElementById(ids[i]);
+      if (!el.value.trim()) return el;
+    }
+    return null;
+  }
+
+  // Load saved inputs
+  function loadFields() {
+    FIELD_IDS.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      var saved = lsGet(id);
+      if (saved !== null) el.value = saved;
+      el.addEventListener('input', function () {
+        lsSet(id, el.value);
+        if (id === 'f_star' || id === 'f_target' || id === 'f_pain') updateLiveSentence();
+      });
+      if (el.classList.contains('act-target')) {
+        el.addEventListener('focus', function () { lastActField = el; });
+      }
+    });
+  }
+
+  function buildSentenceNodes(parent) {
+    parent.textContent = '';
+    var star = document.getElementById('f_star').value.trim();
+    var target = document.getElementById('f_target').value.trim();
+    var pain = document.getElementById('f_pain').value.trim();
+
+    function addText(t) { parent.appendChild(document.createTextNode(t)); }
+    function addSlot(val, fallback) {
+      var sp = document.createElement('span');
+      sp.className = val ? 'slot' : 'slot empty';
+      sp.textContent = val || fallback;
+      parent.appendChild(sp);
+    }
+
+    addText('나는 ');
+    addSlot(star, '★ 내가 실제로 한 행동');
+    addText(roParticle(star) + ', ');
+    addSlot(target, '도움이 필요한 한 사람');
+    addText('의 ');
+    addSlot(pain, '그 사람의 힘든 점');
+    addText(' 고민을 해결해 줄 수 있어요!');
+  }
+
+  function getPlainSentence() {
+    var star = document.getElementById('f_star').value.trim() || '★ 내가 실제로 한 행동';
+    var target = document.getElementById('f_target').value.trim() || '도움이 필요한 한 사람';
+    var pain = document.getElementById('f_pain').value.trim() || '그 사람의 힘든 점';
+    return '나는 ' + star + roParticle(star) + ', ' + target + '의 ' + pain + ' 고민을 해결해 줄 수 있어요!';
+  }
+
+  function updateLiveSentence() {
+    buildSentenceNodes(document.getElementById('liveSentence'));
+  }
+
+  function getFilledRows() {
+    var job = document.getElementById('f_job').value.trim();
+    var years = document.getElementById('f_years').value.trim();
+    var checkedPhrases = [];
+    for (var i = 0; i < PHRASES.length; i++) {
+      if (lsGet('phrase_' + i) === '1') checkedPhrases.push(PHRASES[i]);
+    }
+    var acts = [
+      document.getElementById('f_act1').value.trim() ? '제일 먼저: ' + document.getElementById('f_act1').value.trim() : '',
+      document.getElementById('f_act2').value.trim() ? '그다음에: ' + document.getElementById('f_act2').value.trim() : '',
+      document.getElementById('f_act3').value.trim() ? '마지막에: ' + document.getElementById('f_act3').value.trim() : ''
+    ].filter(Boolean).join('\n');
+
+    return [
+      ['어떤 일 / 경력', [job, years].filter(Boolean).join(' · ')],
+      ['회사·직함 뺀 한 줄', document.getElementById('f_oneliner').value.trim()],
+      ['친구에게 말하는 고민', document.getElementById('f_worry').value.trim()],
+      ['이 결과로 바라는 점', document.getElementById('f_goal').value.trim()],
+      ['들어 본 말', checkedPhrases.join(', ')],
+      ['1. 장면', [
+        document.getElementById('f_when').value.trim(),
+        document.getElementById('f_who').value.trim(),
+        document.getElementById('f_request').value.trim()
+      ].filter(Boolean).join(' · ')],
+      ['왜 나에게 부탁했을까', document.getElementById('f_why').value.trim()],
+      ['힘들었는데 신났던 일', document.getElementById('f_fun').value.trim()],
+      ['2. 내가 한 행동 적기', acts],
+      ['★ 덜 힘들었던 것', document.getElementById('f_star').value.trim()],
+      ['다른 자리에서도', document.getElementById('f_other').value.trim()],
+      ['3. 필요한 사람 / 힘든 점', [
+        document.getElementById('f_target').value.trim(),
+        document.getElementById('f_pain').value.trim()
+      ].filter(Boolean).join(' / ')]
+    ].filter(function (pair) { return Boolean(pair[1]); });
+  }
+
+  function renderResult() {
+    var job = document.getElementById('f_job').value.trim();
+    var years = document.getElementById('f_years').value.trim();
+    var kicker = (job || years)
+      ? ('‘' + [job, years].filter(Boolean).join(' ') + '’이 이렇게 바뀌었어요')
+      : '내 강점 한 문장이 완성됐어요';
+    document.getElementById('resultKicker').textContent = kicker;
+    document.getElementById('resultSentence').textContent = getPlainSentence();
+
+    var rows = getFilledRows();
+    var list = document.getElementById('summaryList');
+    list.textContent = '';
+    rows.forEach(function (pair) {
+      var div = document.createElement('div');
+      div.className = 'sum-item';
+      var k = document.createElement('span');
+      k.className = 'sum-k';
+      k.textContent = pair[0];
+      var v = document.createElement('span');
+      v.className = 'sum-v';
+      v.textContent = pair[1];
+      div.appendChild(k);
+      div.appendChild(v);
+      list.appendChild(div);
+    });
+    if (!rows.length) {
+      var empty = document.createElement('div');
+      empty.className = 'sum-item';
+      empty.textContent = '아직 적은 내용이 없어요. 이전 단계에서 하나씩 채워 보세요!';
+      list.appendChild(empty);
+    }
+  }
+
+  function wrapCanvasText(ctx, text, maxWidth) {
+    var paragraphs = String(text || '').split('\n');
+    var lines = [];
+    paragraphs.forEach(function (para) {
+      if (!para) { lines.push(''); return; }
+      var cur = '';
+      for (var i = 0; i < para.length; i++) {
+        var ch = para.charAt(i);
+        var test = cur + ch;
+        if (ctx.measureText(test).width > maxWidth && cur) {
+          lines.push(cur);
+          cur = ch;
+        } else {
+          cur = test;
+        }
+      }
+      if (cur) lines.push(cur);
+    });
+    return lines;
+  }
+
+  function roundRectPath(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function saveResultImage() {
+    var btn = document.getElementById('saveImgBtn');
+    btn.textContent = '스토리 이미지 만드는 중…';
+    btn.disabled = true;
+
+    try {
+      // Fixed 9:16 Instagram Story ratio (1080 x 1920)
+      var W = 1080;
+      var H = 1920;
+      var PAD = 68;
+      var CARD_X = PAD;
+      var CARD_W = W - PAD * 2;
+      var INNER_PAD = 54;
+      var TEXT_W = CARD_W - INNER_PAD * 2;
+
+      var fontSans = '"Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif';
+      var fontMono = '"JetBrains Mono", "Pretendard", monospace';
+      var job = document.getElementById('f_job').value.trim();
+      var years = document.getElementById('f_years').value.trim();
+      var kicker = (job || years)
+        ? ('‘' + [job, years].filter(Boolean).join(' ') + '’이 이렇게 바뀌었어요')
+        : '내 강점 한 줄 처방 완료';
+      var sentence = getPlainSentence();
+
+      // Concise story-ready rows that always fit cleanly inside 1080x1920
+      var acts = [
+        document.getElementById('f_act1').value.trim() ? '① ' + document.getElementById('f_act1').value.trim() : '',
+        document.getElementById('f_act2').value.trim() ? '② ' + document.getElementById('f_act2').value.trim() : '',
+        document.getElementById('f_act3').value.trim() ? '③ ' + document.getElementById('f_act3').value.trim() : ''
+      ].filter(Boolean).join('\n');
+
+      var checkedPhrases = [];
+      for (var i = 0; i < PHRASES.length; i++) {
+        if (lsGet('phrase_' + i) === '1') checkedPhrases.push(PHRASES[i]);
+      }
+
+      var rows = [
+        ['경력 / 한 줄', [job, years, document.getElementById('f_oneliner').value.trim()].filter(Boolean).join(' · ')],
+        ['들어 본 말', checkedPhrases.slice(0, 3).join(', ') + (checkedPhrases.length > 3 ? ' 외 ' + (checkedPhrases.length - 3) + '개' : '')],
+        ['내가 한 행동', acts],
+        ['★ 핵심 강점 행동', document.getElementById('f_star').value.trim()],
+        ['도움이 될 한 사람', [
+          document.getElementById('f_target').value.trim(),
+          document.getElementById('f_pain').value.trim()
+        ].filter(Boolean).join(' / ')]
+      ].filter(function (pair) { return Boolean(pair[1]); });
+
+      var canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      var ctx = canvas.getContext('2d');
+
+      // Sky-blue background gradient
+      var bg = ctx.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, '#5E9CD0');
+      bg.addColorStop(0.55, '#9AC8E8');
+      bg.addColorStop(1, '#BEDBF0');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle decorative circles
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+      ctx.beginPath(); ctx.arc(980, 140, 260, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(100, 1780, 220, 0, Math.PI * 2); ctx.fill();
+
+      // Top editorial header
+      var today = new Date();
+      var stamp = today.getFullYear() + '.' + String(today.getMonth() + 1).padStart(2, '0') + '.' + String(today.getDate()).padStart(2, '0');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 32px ' + fontMono;
+      ctx.textAlign = 'left';
+      ctx.fillText('STRENGTH Rx', CARD_X, 128);
+      ctx.font = '700 28px ' + fontSans;
+      ctx.textAlign = 'right';
+      ctx.fillText(stamp, W - CARD_X, 128);
+
+      // Big Korean title
+      ctx.textAlign = 'left';
+      ctx.font = '900 84px ' + fontSans;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText('강점 처방전', CARD_X, 232);
+
+      // Hero burgundy prescription card
+      var heroY = 286;
+      ctx.font = '800 44px ' + fontSans;
+      var sentenceLines = wrapCanvasText(ctx, sentence, TEXT_W - 76).slice(0, 4);
+      var heroH = 92 + sentenceLines.length * 64 + 78;
+
+      ctx.save();
+      ctx.shadowColor = 'rgba(24, 52, 79, 0.22)';
+      ctx.shadowBlur = 34;
+      ctx.shadowOffsetY = 14;
+      roundRectPath(ctx, CARD_X, heroY, CARD_W, heroH, 34);
+      ctx.fillStyle = '#4A1922';
+      ctx.fill();
+      ctx.restore();
+
+      ctx.fillStyle = 'rgba(255, 253, 249, 0.85)';
+      ctx.font = '700 28px ' + fontSans;
+      ctx.fillText(kicker, CARD_X + 48, heroY + 72);
+
+      ctx.fillStyle = '#FFFDF9';
+      ctx.font = '800 44px ' + fontSans;
+      sentenceLines.forEach(function (line, idx) {
+        ctx.fillText(line, CARD_X + 48, heroY + 144 + idx * 64);
+      });
+
+      // Thermal receipt body card
+      var rY = heroY + heroH + 46;
+      var maxRY = H - 196;
+      var receiptH = Math.max(480, maxRY - rY);
+
+      ctx.save();
+      ctx.shadowColor = 'rgba(24, 52, 79, 0.16)';
+      ctx.shadowBlur = 30;
+      ctx.shadowOffsetY = 12;
+      roundRectPath(ctx, CARD_X, rY, CARD_W, receiptH, 24);
+      ctx.fillStyle = '#FFFDF9';
+      ctx.fill();
+      ctx.restore();
+
+      // Top burgundy accent bar
+      ctx.fillStyle = '#4A1922';
+      roundRectPath(ctx, CARD_X, rY, CARD_W, 12, 6);
+      ctx.fill();
+
+      // Receipt header
+      ctx.fillStyle = '#221A1B';
+      ctx.font = '800 32px ' + fontMono;
+      ctx.textAlign = 'center';
+      ctx.fillText('Rx. PRESCRIPTION DETAILS', W / 2, rY + 76);
+      ctx.textAlign = 'left';
+
+      var curY = rY + 108;
+      ctx.strokeStyle = '#D8E2EA';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(CARD_X + INNER_PAD, curY);
+      ctx.lineTo(CARD_X + CARD_W - INNER_PAD, curY);
+      ctx.stroke();
+      curY += 38;
+
+      if (!rows.length) {
+        ctx.fillStyle = '#5A4E50';
+        ctx.font = '600 32px ' + fontSans;
+        ctx.fillText('칸을 채우면 내 강점 처방표가 여기에 담겨요.', CARD_X + INNER_PAD, curY + 42);
+      } else {
+        rows.forEach(function (pair, idx) {
+          if (curY > maxRY - 110) return;
+          if (idx > 0) {
+            ctx.save();
+            ctx.setLineDash([9, 8]);
+            ctx.strokeStyle = '#C7D4DF';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(CARD_X + INNER_PAD, curY - 16);
+            ctx.lineTo(CARD_X + CARD_W - INNER_PAD, curY - 16);
+            ctx.stroke();
+            ctx.restore();
+          }
+          ctx.fillStyle = pair[0].indexOf('★') >= 0 ? '#1E6FA8' : '#5A4E50';
+          ctx.font = '800 25px ' + fontSans;
+          ctx.fillText(pair[0], CARD_X + INNER_PAD, curY + 20);
+
+          ctx.fillStyle = '#221A1B';
+          ctx.font = '700 31px ' + fontSans;
+          var valLines = wrapCanvasText(ctx, pair[1], TEXT_W).slice(0, 3);
+          valLines.forEach(function (line, li) {
+            ctx.fillText(line, CARD_X + INNER_PAD, curY + 64 + li * 46);
+          });
+          curY += 66 + valLines.length * 46 + 22;
+        });
+      }
+
+      // Bottom watermark inside receipt
+      ctx.fillStyle = '#8B9AA8';
+      ctx.font = '700 24px ' + fontSans;
+      ctx.textAlign = 'center';
+      ctx.fillText('나만의 강점 찾기 · 강점스튜디오 뀨', W / 2, rY + receiptH - 38);
+
+      // Footer watermark pill
+      roundRectPath(ctx, W / 2 - 220, H - 134, 440, 74, 37);
+      ctx.fillStyle = '#4A1922';
+      ctx.fill();
+      ctx.fillStyle = '#FFFDF9';
+      ctx.font = '800 31px ' + fontMono;
+      ctx.textAlign = 'center';
+      ctx.fillText('@ggyu.studio', W / 2, H - 86);
+
+      // Preview image inline (for long-press save/share fallback)
+      var dataUrl = canvas.toDataURL('image/png');
+      var previewWrap = document.getElementById('imgPreviewWrap');
+      var previewImg = document.getElementById('imgPreview');
+      previewImg.src = dataUrl;
+      previewWrap.style.display = 'block';
+      previewWrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      // Trigger share sheet / download
+      function triggerDownload(url, revokeAfter) {
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'strength_rx_story.png';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        if (revokeAfter) setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      }
+
+      if (canvas.toBlob) {
+        canvas.toBlob(function (blob) {
+          if (blob) {
+            triggerDownload(URL.createObjectURL(blob), true);
+          } else {
+            triggerDownload(dataUrl, false);
+          }
+          showToast('스토리용 이미지 완성! 공유창에서 인스타/카톡 골라 주세요');
+        }, 'image/png');
+      } else {
+        triggerDownload(dataUrl, false);
+        showToast('스토리용 이미지 완성! 꾹 눌러 저장해도 돼요');
+      }
+    } catch (err) {
+      showToast('이미지 저장이 안 되면 화면 캡처로 올려 주세요!');
+    } finally {
+      btn.textContent = '보내기';
+      btn.disabled = false;
+    }
+  }
+
+  function buildCopyText() {
+    var lines = ['[내 경험 쪼개기 · 강점스튜디오 뀨]'];
+    var job = document.getElementById('f_job').value.trim();
+    var years = document.getElementById('f_years').value.trim();
+    if (job || years) lines.push('일/경력: ' + [job, years].filter(Boolean).join(' '));
+    if (document.getElementById('f_oneliner').value.trim()) lines.push('한 줄 소개: ' + document.getElementById('f_oneliner').value.trim());
+    if (document.getElementById('f_worry').value.trim()) lines.push('요즘 고민: ' + document.getElementById('f_worry').value.trim());
+    if (document.getElementById('f_goal').value.trim()) lines.push('해결하고 싶은 점: ' + document.getElementById('f_goal').value.trim());
+
+    var checked = [];
+    for (var i = 0; i < PHRASES.length; i++) {
+      if (lsGet('phrase_' + i) === '1') checked.push(PHRASES[i]);
+    }
+    if (checked.length) lines.push('들어 본 말: ' + checked.join(', '));
+
+    var sc = [
+      document.getElementById('f_when').value.trim(),
+      document.getElementById('f_who').value.trim(),
+      document.getElementById('f_request').value.trim()
+    ].filter(Boolean).join(' / ');
+    if (sc) lines.push('1. 장면: ' + sc);
+    if (document.getElementById('f_why').value.trim()) lines.push('왜 나에게: ' + document.getElementById('f_why').value.trim());
+    if (document.getElementById('f_fun').value.trim()) lines.push('힘들었는데 신났던 일: ' + document.getElementById('f_fun').value.trim());
+
+    if (document.getElementById('f_act1').value.trim()) lines.push('2. 제일 먼저: ' + document.getElementById('f_act1').value.trim());
+    if (document.getElementById('f_act2').value.trim()) lines.push('2. 그다음에: ' + document.getElementById('f_act2').value.trim());
+    if (document.getElementById('f_act3').value.trim()) lines.push('2. 마지막에: ' + document.getElementById('f_act3').value.trim());
+    if (document.getElementById('f_star').value.trim()) lines.push('★ 덜 힘들었던 것: ' + document.getElementById('f_star').value.trim());
+    if (document.getElementById('f_other').value.trim()) lines.push('다른 자리에서도: ' + document.getElementById('f_other').value.trim());
+
+    if (document.getElementById('f_target').value.trim()) lines.push('3. 필요한 사람: ' + document.getElementById('f_target').value.trim());
+    if (document.getElementById('f_pain').value.trim()) lines.push('3. 어려움: ' + document.getElementById('f_pain').value.trim());
+
+    lines.push('');
+    lines.push('내 강점 한 문장:');
+    lines.push(getPlainSentence());
+
+    var priv = [];
+    for (var j = 0; j < PRIVACY_OPTS.length; j++) {
+      if (lsGet('priv_' + j) === '1') priv.push(PRIVACY_OPTS[j]);
+    }
+    if (priv.length) lines.push('공개 범위: ' + priv.join(' / '));
+    return lines.join('\n');
+  }
+
+  function goToStep(step) {
+    currentStep = Math.max(0, Math.min(6, step));
+    var sections = document.querySelectorAll('.step');
+    sections.forEach(function (sec) {
+      sec.classList.toggle('active', Number(sec.dataset.step) === currentStep);
+    });
+
+    var prog = document.getElementById('progressWrap');
+    var prevBtn = document.getElementById('prevBtn');
+    var nextBtn = document.getElementById('nextBtn');
+    var dock = document.getElementById('dock');
+
+    if (currentStep === 0) {
+      prog.classList.remove('show');
+      dock.style.display = 'block';
+      prevBtn.style.display = 'none';
+      nextBtn.textContent = '시작하기';
+    } else if (currentStep >= 1 && currentStep <= 5) {
+      prog.classList.add('show');
+      dock.style.display = 'block';
+      prevBtn.style.display = 'block';
+      document.getElementById('progressLabel').textContent = STEP_LABELS[currentStep];
+      document.getElementById('progressPct').textContent = currentStep + ' / ' + TOTAL_INPUT_STEPS;
+      document.getElementById('progressFill').style.width = ((currentStep / TOTAL_INPUT_STEPS) * 100) + '%';
+      nextBtn.textContent = currentStep === 5 ? '결과 카드 보기' : '다음';
+      if (currentStep === 3) renderPickedPhrases();
+      if (currentStep === 5) updateLiveSentence();
+    } else {
+      prog.classList.remove('show');
+      dock.style.display = 'none';
+      renderResult();
+    }
+
+    try { window.sessionStorage.setItem('ggyu_cur_step', String(currentStep)); } catch (e) {}
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function copyResult() {
+    var text = buildCopyText();
+    var wrap = document.getElementById('copyBoxWrap');
+    var ta = document.getElementById('copyVisible');
+    ta.value = text;
+    wrap.style.display = 'block';
+    ta.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    ta.focus();
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    showToast(ok ? '전체 내용을 복사했어요! 안 붙으면 길게 눌러 복사하세요' : '아래 칸을 길게 눌러 복사해 주세요');
+  }
+
+  function resetAll() {
+    FIELD_IDS.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.value = '';
+      lsRemove(id);
+    });
+    for (var i = 0; i < PHRASES.length; i++) lsRemove('phrase_' + i);
+    for (var j = 0; j < SELF_CHECKS.length; j++) lsRemove('self_' + j);
+    for (var k = 0; k < PRIVACY_OPTS.length; k++) lsRemove('priv_' + k);
+
+    buildCheckList('phraseGrid', PHRASES, 'phrase_', updatePhraseCount);
+    buildCheckList('selfCheckGrid', SELF_CHECKS, 'self_');
+    buildCheckList('privacyGrid', PRIVACY_OPTS, 'priv_');
+    updatePhraseCount();
+    updateLiveSentence();
+    document.getElementById('resetModal').classList.remove('open');
+    goToStep(0);
+    showToast('깨끗하게 지웠어요');
+  }
+
+  // Init
+  buildCheckList('phraseGrid', PHRASES, 'phrase_', updatePhraseCount);
+  buildCheckList('selfCheckGrid', SELF_CHECKS, 'self_');
+  buildCheckList('privacyGrid', PRIVACY_OPTS, 'priv_');
+  buildVerbChips();
+  loadFields();
+  updatePhraseCount();
+  updateLiveSentence();
+
+  document.getElementById('prevBtn').addEventListener('click', function () { goToStep(currentStep - 1); });
+  document.getElementById('nextBtn').addEventListener('click', function () { goToStep(currentStep + 1); });
+  document.getElementById('saveImgBtn').addEventListener('click', saveResultImage);
+
+  var exModal = document.getElementById('exampleModal');
+  document.getElementById('openExampleBtn').addEventListener('click', function () { exModal.classList.add('open'); });
+  document.getElementById('closeExampleBtn').addEventListener('click', function () { exModal.classList.remove('open'); });
+  exModal.addEventListener('click', function (e) { if (e.target === exModal) exModal.classList.remove('open'); });
+
+  var resetModal = document.getElementById('resetModal');
+  document.getElementById('resetOpenBtn').addEventListener('click', function () { resetModal.classList.add('open'); });
+  document.getElementById('resetCancelBtn').addEventListener('click', function () { resetModal.classList.remove('open'); });
+  document.getElementById('resetConfirmBtn').addEventListener('click', resetAll);
+  resetModal.addEventListener('click', function (e) { if (e.target === resetModal) resetModal.classList.remove('open'); });
+
+  // Restore last tab inside same device session only
+  try {
+    var savedStep = Number(window.sessionStorage.getItem('ggyu_cur_step') || '0');
+    if (savedStep >= 0 && savedStep <= 6) goToStep(savedStep);
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
