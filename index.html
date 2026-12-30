@@ -1939,7 +1939,10 @@
   }
 
   function contentHash(params) {
-    var s = params.toString();
+    // 제출 시각은 매번 바뀌므로 비교용 해시에서 제외한다
+    var clone = new URLSearchParams(params.toString());
+    clone.delete('entry.' + FORM_ENTRIES.submittedAt);
+    var s = clone.toString();
     var h = 5381;
     for (var i = 0; i < s.length; i++) {
       h = ((h * 33) + s.charCodeAt(i)) >>> 0;
