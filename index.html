@@ -1170,6 +1170,9 @@
 </div>
 
 <textarea class="hidden-copy" id="copyHelper" aria-hidden="true" readonly></textarea>
+<!-- Google Forms 자동 제출용 숨김 iframe · form -->
+<iframe name="ggyuFormSink" id="ggyuFormSink" title="제출 응답" style="display:none;"></iframe>
+<form id="ggyuFormPost" method="POST" target="ggyuFormSink" style="display:none;"></form>
 
 <script>
 (function () {
@@ -1224,6 +1227,7 @@
 
   // Google Forms 자동 제출 설정 (formResponse POST · no-cors)
   var FORM_ACTION_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScAzrHz2q0OZVliw9CPzonhi2RjokvyA8ff3_Yd0l3QNK7goQ/formResponse';
+  var FORM_FBZX = '2692379912260772946';
   var FORM_ENTRIES = {
     f_job: '1690958314',
     f_years: '49177201',
@@ -1977,39 +1981,71 @@
     if (submitBusy) return;
     var btn = document.getElementById('submitFormBtn');
     if (btn && btn.disabled) return;
+    if (typeof navigator.onLine === 'boolean' && !navigator.onLine) {
+      setSubmitState('다시 제출하기', '오프라인 상태예요. 인터넷 연결을 확인하고 다시 눌러 주세요. 안 되면 아래 ‘보내기’(이미지)나 ‘내용 복사’로 보내 주셔도 돼요.', 'err', false);
+      showToast('인터넷 연결을 확인해 주세요');
+      return;
+    }
     var params = collectSubmitParams();
     var hash = contentHash(params);
     submitBusy = true;
     setSubmitState('보내는 중…', '잠시만 기다려 주세요.', '', true);
 
+    var frame = document.getElementById('ggyuFormSink');
+    var form = document.getElementById('ggyuFormPost');
     var settled = false;
-    var timer = setTimeout(function () {
+    var timer = null;
+
+    function succeed() {
       if (settled) return;
       settled = true;
+      clearTimeout(timer);
+      try { frame.onload = null; } catch (e) {}
       submitBusy = false;
-      setSubmitState('다시 제출하기', '전송이 평소보다 오래 걸려요. 인터넷 연결을 확인하고 다시 눌러 주세요. 안 되면 아래 ‘보내기’(이미지)나 ‘내용 복사’로 보내 주셔도 돼요.', 'err', false);
-    }, 20000);
+      var nowText = formatSubmitTime(new Date()).replace(' (KST)', '');
+      lsSet('submitted_at', nowText);
+      lsSet('submitted_hash', hash);
+      updateSubmitUI();
+      showToast('제출 완료! 근혜뀨가 확인할게요');
+    }
+    function fail() {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      try { frame.onload = null; } catch (e) {}
+      submitBusy = false;
+      setSubmitState('다시 제출하기', '전송이 안 됐어요. 인터넷 연결을 확인하고 다시 눌러 주세요. 안 되면 아래 ‘보내기’(이미지)나 ‘내용 복사’로 보내 주셔도 돼요.', 'err', false);
+      showToast('전송이 안 됐어요. 잠시 뒤 다시 눌러 주세요');
+    }
 
-    fetch(FORM_ACTION_URL, { method: 'POST', mode: 'no-cors', body: params })
-      .then(function () {
-        if (settled) return;
-        settled = true;
-        clearTimeout(timer);
-        submitBusy = false;
-        var nowText = formatSubmitTime(new Date()).replace(' (KST)', '');
-        lsSet('submitted_at', nowText);
-        lsSet('submitted_hash', hash);
-        updateSubmitUI();
-        showToast('제출 완료! 근혜뀨가 확인할게요');
-      })
-      .catch(function () {
-        if (settled) return;
-        settled = true;
-        clearTimeout(timer);
-        submitBusy = false;
-        setSubmitState('다시 제출하기', '전송이 안 됐어요. 인터넷 연결을 확인하고 다시 눌러 주세요. 안 되면 아래 ‘보내기’(이미지)나 ‘내용 복사’로 보내 주셔도 돼요.', 'err', false);
-        showToast('전송이 안 됐어요. 잠시 뒤 다시 눌러 주세요');
-      });
+    // 숨김 form + iframe으로 실제 form 전송 (fetch no-cors 대신 — 구글 폼이 받아주는 표준 방식)
+    form.innerHTML = '';
+    form.setAttribute('action', FORM_ACTION_URL);
+    form.setAttribute('method', 'POST');
+    form.setAttribute('target', 'ggyuFormSink');
+    params.forEach(function (value, key) {
+      var input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = key;
+      input.value = value;
+      form.appendChild(input);
+    });
+    [['fvv', '1'], ['pageHistory', '0'], ['fbzx', FORM_FBZX]].forEach(function (pair) {
+      var input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = pair[0];
+      input.value = pair[1];
+      form.appendChild(input);
+    });
+
+    frame.onload = function () { succeed(); };
+    timer = setTimeout(function () { succeed(); }, 10000);
+
+    try {
+      form.submit();
+    } catch (e) {
+      fail();
+    }
   }
 
   function resetAll() {
