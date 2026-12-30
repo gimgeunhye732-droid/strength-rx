@@ -683,6 +683,8 @@
     transition: transform .1s ease, opacity .15s ease;
   }
   .btn:active { transform: scale(0.98); }
+  .btn:disabled { opacity: 0.78; cursor: default; }
+  .btn:disabled:active { transform: none; }
   .btn-primary {
     background: var(--burgundy);
     color: var(--paper);
@@ -699,6 +701,22 @@
     color: var(--ink-muted);
     border: 1.5px solid var(--line);
   }
+
+  /* Google Forms auto submit card */
+  .submit-card {
+    margin-bottom: 14px;
+    text-align: center;
+  }
+  .submit-card .submit-status {
+    margin: 10px 0 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--ink-muted);
+    font-weight: 600;
+    word-break: keep-all;
+  }
+  .submit-card .submit-status.ok { color: var(--burgundy); }
+  .submit-card .submit-status.err { color: #B23A48; }
 
   /* Bottom navigation dock */
   .dock {
@@ -1071,6 +1089,11 @@
 
   <!-- Step 6: Result Receipt Card -->
   <section class="step" data-step="6">
+    <div class="card submit-card" id="submitCard">
+      <button type="button" class="btn btn-primary" id="submitFormBtn">근혜뀨에게 제출하기</button>
+      <p class="submit-status" id="submitStatus">누르면 적어 주신 내용이 근혜뀨한테 자동으로 전달돼요.</p>
+    </div>
+
     <div class="result-hero">
       <div class="r-kicker" id="resultKicker">내 강점 한 문장이 완성됐어요</div>
       <div class="r-sentence" id="resultSentence"></div>
@@ -1090,6 +1113,7 @@
 
       <div class="btn-stack">
         <button type="button" class="btn btn-primary" id="saveImgBtn">보내기</button>
+        <button type="button" class="btn btn-secondary" id="copyTextBtn">내용 복사</button>
       </div>
       <div id="imgPreviewWrap" style="display:none; margin-top:14px;">
         <span class="hint" style="margin-top:0;">공유창이 안 뜨면 아래 이미지를 꾹 눌러 ‘사진에 저장’ 또는 ‘공유’를 눌러 보내 주세요.</span>
@@ -1197,6 +1221,35 @@
   var TOTAL_INPUT_STEPS = 5;
   var currentStep = 0;
   var lastActField = null;
+
+  // Google Forms 자동 제출 설정 (formResponse POST · no-cors)
+  var FORM_ACTION_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScAzrHz2q0OZVliw9CPzonhi2RjokvyA8ff3_Yd0l3QNK7goQ/formResponse';
+  var FORM_ENTRIES = {
+    f_job: '1690958314',
+    f_years: '49177201',
+    f_oneliner: '2096988788',
+    f_worry: '1900351744',
+    f_goal: '1855106872',
+    phrases: '804790866',
+    f_when: '112228364',
+    f_who: '1977680196',
+    f_request: '1919985049',
+    f_why: '834571670',
+    f_fun: '139610133',
+    f_act1: '918758921',
+    f_act2: '673156010',
+    f_act3: '1821243473',
+    f_star: '914651228',
+    f_other: '1567373319',
+    f_target: '1388249287',
+    f_pain: '1170526520',
+    selfChecks: '820082115',
+    privacy: '436319614',
+    sentence: '757980284',
+    summary: '1272642723',
+    submittedAt: '1716105505'
+  };
+  var submitBusy = false;
 
   // Safe storage helpers (each item has its own key; write ONLY on user input)
   function lsGet(key) {
@@ -1466,6 +1519,7 @@
       empty.textContent = '아직 적은 내용이 없어요. 이전 단계에서 하나씩 채워 보세요!';
       list.appendChild(empty);
     }
+    updateSubmitUI();
   }
 
   function wrapCanvasText(ctx, text, maxWidth) {
@@ -1810,23 +1864,152 @@
       renderResult();
     }
 
-    try { window.sessionStorage.setItem('ggyu_cur_step', String(currentStep)); } catch (e) {}
+    try { lsSet('cur_step', String(currentStep)); } catch (e) {}
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function copyResult() {
     var text = buildCopyText();
-    var wrap = document.getElementById('copyBoxWrap');
-    var ta = document.getElementById('copyVisible');
+    var ta = document.getElementById('copyHelper');
     ta.value = text;
-    wrap.style.display = 'block';
-    ta.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    ta.focus();
-    ta.select();
-    try { ta.setSelectionRange(0, text.length); } catch (e) {}
     var ok = false;
-    try { ok = document.execCommand('copy'); } catch (e) {}
+    try {
+      ta.focus({ preventScroll: true });
+      ta.select();
+      try { ta.setSelectionRange(0, text.length); } catch (e) {}
+      ok = document.execCommand('copy');
+    } catch (e) {}
+    if (!ok && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast('전체 내용을 복사했어요!');
+      }, function () {
+        showToast('복사가 안 되면 화면을 길게 눌러 복사해 주세요');
+      });
+      return;
+    }
     showToast(ok ? '전체 내용을 복사했어요! 안 붙으면 길게 눌러 복사하세요' : '아래 칸을 길게 눌러 복사해 주세요');
+  }
+
+  function formatSubmitTime(d) {
+    try {
+      var parts = new Intl.DateTimeFormat('ko-KR', {
+        timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+      }).formatToParts(d);
+      var o = {};
+      parts.forEach(function (p) { o[p.type] = p.value; });
+      return o.year + '-' + o.month + '-' + o.day + ' ' + o.hour + ':' + o.minute + ':' + o.second + ' (KST)';
+    } catch (e) {
+      return d.toISOString();
+    }
+  }
+
+  function collectSubmitParams() {
+    var p = new URLSearchParams();
+    FIELD_IDS.forEach(function (id) {
+      var el = document.getElementById(id);
+      p.append('entry.' + FORM_ENTRIES[id], el ? el.value.trim() : '');
+    });
+    var phrases = [];
+    for (var i = 0; i < PHRASES.length; i++) {
+      if (lsGet('phrase_' + i) === '1') phrases.push(PHRASES[i]);
+    }
+    p.append('entry.' + FORM_ENTRIES.phrases, phrases.join(', '));
+
+    var selfs = [];
+    for (var j = 0; j < SELF_CHECKS.length; j++) {
+      if (lsGet('self_' + j) === '1') selfs.push(SELF_CHECKS[j]);
+    }
+    p.append('entry.' + FORM_ENTRIES.selfChecks, selfs.join(' / '));
+
+    var privs = [];
+    for (var k = 0; k < PRIVACY_OPTS.length; k++) {
+      if (lsGet('priv_' + k) === '1') privs.push(PRIVACY_OPTS[k]);
+    }
+    p.append('entry.' + FORM_ENTRIES.privacy, privs.join(' / '));
+
+    p.append('entry.' + FORM_ENTRIES.sentence, getPlainSentence());
+    p.append('entry.' + FORM_ENTRIES.summary, buildCopyText());
+    p.append('entry.' + FORM_ENTRIES.submittedAt, formatSubmitTime(new Date()));
+    return p;
+  }
+
+  function contentHash(params) {
+    var s = params.toString();
+    var h = 5381;
+    for (var i = 0; i < s.length; i++) {
+      h = ((h * 33) + s.charCodeAt(i)) >>> 0;
+    }
+    return String(h);
+  }
+
+  function setSubmitState(btnText, statusText, statusClass, disabled) {
+    var btn = document.getElementById('submitFormBtn');
+    var st = document.getElementById('submitStatus');
+    if (btn) {
+      btn.textContent = btnText;
+      btn.disabled = disabled;
+    }
+    if (st) {
+      st.textContent = statusText;
+      st.className = 'submit-status' + (statusClass ? ' ' + statusClass : '');
+    }
+  }
+
+  function updateSubmitUI() {
+    if (submitBusy) return;
+    var btn = document.getElementById('submitFormBtn');
+    if (!btn) return;
+    var savedAt = lsGet('submitted_at');
+    if (!savedAt) {
+      setSubmitState('근혜뀨에게 제출하기', '누르면 적어 주신 내용이 근혜뀨한테 자동으로 전달돼요.', '', false);
+      return;
+    }
+    var curHash = contentHash(collectSubmitParams());
+    if (lsGet('submitted_hash') === curHash) {
+      setSubmitState('✅ 제출 완료! 근혜뀨가 확인 후 연락드릴게요.', '제출 시각 ' + savedAt + ' · 내용을 고치면 다시 제출할 수 있어요.', 'ok', true);
+    } else {
+      setSubmitState('다시 제출하기', '적은 내용이 바뀌었어요. 다시 누르면 최신 내용으로 전달돼요.', '', false);
+    }
+  }
+
+  function submitToForm() {
+    if (submitBusy) return;
+    var btn = document.getElementById('submitFormBtn');
+    if (btn && btn.disabled) return;
+    var params = collectSubmitParams();
+    var hash = contentHash(params);
+    submitBusy = true;
+    setSubmitState('보내는 중…', '잠시만 기다려 주세요.', '', true);
+
+    var settled = false;
+    var timer = setTimeout(function () {
+      if (settled) return;
+      settled = true;
+      submitBusy = false;
+      setSubmitState('다시 제출하기', '전송이 평소보다 오래 걸려요. 인터넷 연결을 확인하고 다시 눌러 주세요. 안 되면 아래 ‘보내기’(이미지)나 ‘내용 복사’로 보내 주셔도 돼요.', 'err', false);
+    }, 20000);
+
+    fetch(FORM_ACTION_URL, { method: 'POST', mode: 'no-cors', body: params })
+      .then(function () {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        submitBusy = false;
+        var nowText = formatSubmitTime(new Date()).replace(' (KST)', '');
+        lsSet('submitted_at', nowText);
+        lsSet('submitted_hash', hash);
+        updateSubmitUI();
+        showToast('제출 완료! 근혜뀨가 확인할게요');
+      })
+      .catch(function () {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        submitBusy = false;
+        setSubmitState('다시 제출하기', '전송이 안 됐어요. 인터넷 연결을 확인하고 다시 눌러 주세요. 안 되면 아래 ‘보내기’(이미지)나 ‘내용 복사’로 보내 주셔도 돼요.', 'err', false);
+        showToast('전송이 안 됐어요. 잠시 뒤 다시 눌러 주세요');
+      });
   }
 
   function resetAll() {
@@ -1838,12 +2021,16 @@
     for (var i = 0; i < PHRASES.length; i++) lsRemove('phrase_' + i);
     for (var j = 0; j < SELF_CHECKS.length; j++) lsRemove('self_' + j);
     for (var k = 0; k < PRIVACY_OPTS.length; k++) lsRemove('priv_' + k);
+    lsRemove('submitted_at');
+    lsRemove('submitted_hash');
+    lsRemove('cur_step');
 
     buildCheckList('phraseGrid', PHRASES, 'phrase_', updatePhraseCount);
     buildCheckList('selfCheckGrid', SELF_CHECKS, 'self_');
-    buildCheckList('privacyGrid', PRIVACY_OPTS, 'priv_');
+    buildCheckList('privacyGrid', PRIVACY_OPTS, 'priv_', updateSubmitUI);
     updatePhraseCount();
     updateLiveSentence();
+    updateSubmitUI();
     document.getElementById('resetModal').classList.remove('open');
     goToStep(0);
     showToast('깨끗하게 지웠어요');
@@ -1852,15 +2039,18 @@
   // Init
   buildCheckList('phraseGrid', PHRASES, 'phrase_', updatePhraseCount);
   buildCheckList('selfCheckGrid', SELF_CHECKS, 'self_');
-  buildCheckList('privacyGrid', PRIVACY_OPTS, 'priv_');
+  buildCheckList('privacyGrid', PRIVACY_OPTS, 'priv_', updateSubmitUI);
   buildVerbChips();
   loadFields();
   updatePhraseCount();
   updateLiveSentence();
+  updateSubmitUI();
 
   document.getElementById('prevBtn').addEventListener('click', function () { goToStep(currentStep - 1); });
   document.getElementById('nextBtn').addEventListener('click', function () { goToStep(currentStep + 1); });
   document.getElementById('saveImgBtn').addEventListener('click', saveResultImage);
+  document.getElementById('submitFormBtn').addEventListener('click', submitToForm);
+  document.getElementById('copyTextBtn').addEventListener('click', copyResult);
 
   var exModal = document.getElementById('exampleModal');
   document.getElementById('openExampleBtn').addEventListener('click', function () { exModal.classList.add('open'); });
@@ -1873,10 +2063,11 @@
   document.getElementById('resetConfirmBtn').addEventListener('click', resetAll);
   resetModal.addEventListener('click', function (e) { if (e.target === resetModal) resetModal.classList.remove('open'); });
 
-  // Restore last tab inside same device session only
+  // Restore last step + saved inputs (localStorage: survives closing the in-app browser)
   try {
-    var savedStep = Number(window.sessionStorage.getItem('ggyu_cur_step') || '0');
-    if (savedStep >= 0 && savedStep <= 6) goToStep(savedStep);
+    var savedStep = Number(lsGet('cur_step') || '0');
+    if (!(savedStep >= 0 && savedStep <= 6)) savedStep = 0;
+    goToStep(savedStep);
   } catch (e) {}
 })();
 </script>
