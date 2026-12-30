@@ -585,63 +585,12 @@
     color: var(--ink);
   }
 
-  /* Live sentence preview (Step 5) */
-  .sentence-card {
-    margin: 14px 0 16px;
-    padding: 18px 16px;
-    border-radius: 14px;
-    border: 2px solid var(--burgundy);
-    background: var(--paper);
-  }
-  .sentence-card .s-title {
-    font-size: 12.5px;
-    font-weight: 800;
-    color: var(--burgundy);
-    margin-bottom: 8px;
-  }
-  .sentence-card .s-body {
-    font-size: 17px;
-    line-height: 1.65;
-    font-weight: 700;
-    word-break: keep-all;
-  }
-  .sentence-card .s-body.s-list {
-    font-size: 14.5px;
-    line-height: 1.5;
-    font-weight: 600;
-  }
-  .sentence-card .s-list .s-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 6px;
-    margin-top: 8px;
-  }
-  .sentence-card .s-list .s-row:first-child { margin-top: 0; }
-  .sentence-card .s-list .s-row b {
-    flex: 0 0 auto;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--ink-muted);
-  }
   .example-note {
     margin: 12px 0 0;
     font-size: 12px;
     line-height: 1.45;
     color: var(--ink-muted);
     font-weight: 500;
-  }
-  .slot {
-    display: inline;
-    padding: 1px 6px;
-    border-radius: 6px;
-    background: var(--blue-tint);
-    color: var(--blue-accent);
-  }
-  .slot.empty {
-    background: var(--paper-soft);
-    color: var(--ink-muted);
-    font-weight: 600;
   }
 
   /* Result card */
@@ -912,7 +861,7 @@
 
   <div class="progress-wrap" id="progressWrap">
     <div class="progress-meta">
-      <span id="progressLabel">1단계 · 소개</span>
+      <span id="progressLabel">1단계 · 편하게 소개</span>
       <span id="progressPct">1 / 5</span>
     </div>
     <div class="progress-track">
@@ -943,7 +892,7 @@
       <div class="mini-step"><b>2 들어 본 말 체크</b>남이 나에게 부탁했던 말</div>
       <div class="mini-step"><b>3 장면 하나</b>누가 어떤 부탁을 했는지</div>
       <div class="mini-step"><b>4 나의 에너지와 일하는 방식</b>즐거웠던 일, 기 빨리는 일</div>
-      <div class="mini-step"><b>5 어디에 써먹을까요?</b>누구한테 도움이 될까</div>
+      <div class="mini-step"><b>5 현실 체크</b>시간, 방향, 궁금한 것</div>
     </div>
 
     <p class="footer-mark" style="margin-top:18px;">비워 두는 칸이 있어도 괜찮아요 · 폰에서 톡톡 채우면 돼요</p>
@@ -953,7 +902,8 @@
   <section class="step" data-step="1">
     <div class="card">
       <div class="step-ribbon">
-        <span class="step-num">1단계 · 소개</span>
+        <span class="step-num">소개</span>
+        <span class="step-ref">소책자 1장 네 칸 노트 연동</span>
       </div>
       <h2 class="h2">먼저, 편하게 소개해 주세요</h2>
       <p class="lead">비워 두신 칸이 있어도 괜찮아요. 어려운 칸은 저랑 같이 채우면 됩니다.</p>
@@ -970,18 +920,18 @@
       </div>
 
       <div class="field">
-        <label class="label" for="f_oneliner">구체적으로 무슨 일 하세요?</label>
-        <span class="hint">회사 이름·직함 빼고 편하게요</span>
+        <label class="label" for="f_oneliner">회사 이름과 직함을 빼고, 하시는 일을 한 줄로 적어 주세요</label>
         <input id="f_oneliner" type="text" placeholder="예) 팀 서류랑 일정 챙기는 일">
       </div>
 
       <div class="field">
-        <label class="label" for="f_worry">요즘 일 때문에 제일 답답한 게 뭐예요?</label>
+        <label class="label" for="f_worry">요즘 제일 큰 고민, 친한 친구에게 말한다면 뭐라고 하시겠어요?</label>
+        <span class="hint">말투 그대로 적어 주세요</span>
         <textarea id="f_worry" placeholder="예) 나 할 줄 아는 게 엑셀뿐이야"></textarea>
       </div>
 
       <div class="field">
-        <label class="label" for="f_goal">여기서 뭘 얻어가고 싶어요?</label>
+        <label class="label" for="f_goal">이 결과로 어떤 고민이 해결되면 제일 좋으시겠어요?</label>
         <textarea id="f_goal" placeholder="예) 내 경험에서 강점 하나만 선명하게 찾고 싶어요"></textarea>
       </div>
     </div>
@@ -1068,28 +1018,13 @@
     </div>
   </section>
 
-  <!-- Step 5: 어디에 써먹을까요? -->
+  <!-- Step 5: 현실 체크 -->
   <section class="step" data-step="5">
     <div class="card">
       <div class="step-ribbon">
-        <span class="step-num">5단계 · 어디에 써먹을까요?</span>
+        <span class="step-num">5단계 · 현실 체크</span>
       </div>
-      <h2 class="h2" style="margin-bottom:16px;">어디에 써먹을까요?</h2>
-
-      <div class="field">
-        <label class="label" for="f_target">방금 적은 일, 어떤 사람한테 도움이 될까요?</label>
-        <input id="f_target" type="text" placeholder="예) 발표가 처음인 친구요">
-      </div>
-
-      <div class="field">
-        <label class="label" for="f_pain">그 사람은 뭐가 제일 힘들까요?</label>
-        <input id="f_pain" type="text" placeholder="예) 무슨 말부터 해야 할지 몰라요">
-      </div>
-
-      <div class="sentence-card">
-        <div class="s-title">내가 도와줄 수 있는 일</div>
-        <div class="s-body" id="liveSentence"></div>
-      </div>
+      <h2 class="h2" style="margin-bottom:16px;">현실 체크</h2>
 
       <div class="field">
         <span class="label" id="f_timeLabel">하루에 나를 위해 쓸 수 있는 시간은요?</span>
@@ -1101,7 +1036,10 @@
         <div class="chips" id="goalDirChips" role="group" aria-labelledby="f_goalDirLabel"></div>
       </div>
 
-      <p class="example-note">위 내용은 이해를 돕기 위한 가상 예시입니다.</p>
+      <div class="field">
+        <label class="label" for="f_question">마지막으로, 처방전에서 꼭 궁금한 게 있어요?</label>
+        <textarea id="f_question" placeholder="예) 지금 이직해도 될지, 부업 방향이 궁금해요"></textarea>
+      </div>
     </div>
   </section>
 
@@ -1131,8 +1069,8 @@
     </div>
 
     <div class="result-hero">
-      <div class="r-kicker" id="resultKicker">내 강점 한 문장이 완성됐어요</div>
-      <div class="r-sentence" id="resultSentence"></div>
+      <div class="r-kicker" id="resultKicker">작성 완료!</div>
+      <div class="r-sentence" id="resultSentence">근혜뀨가 직접 읽고 처방전을 만들어 드릴게요</div>
     </div>
 
     <div class="receipt">
@@ -1180,19 +1118,19 @@
     </div>
     <p class="lead" style="margin-bottom:12px;">사무직 8년 차 이야기예요. 이해를 돕기 위해 만든 가상 사례입니다.</p>
     <div class="ex-box"><b>어떤 일 / 몇 년</b>사무직 · 8년</div>
-    <div class="ex-box"><b>구체적으로 무슨 일 하세요?</b>팀 서류랑 일정 챙기는 일</div>
-    <div class="ex-box"><b>요즘 일 때문에 제일 답답한 게 뭐예요?</b>“나 할 줄 아는 게 엑셀뿐이야”</div>
-    <div class="ex-box"><b>여기서 뭘 얻어가고 싶어요?</b>내 경험에서 강점 하나만 선명하게 찾고 싶어요</div>
+    <div class="ex-box"><b>회사 이름과 직함을 빼고, 하시는 일을 한 줄로 적어 주세요</b>팀 서류랑 일정 챙기는 일</div>
+    <div class="ex-box"><b>요즘 제일 큰 고민, 친한 친구에게 말한다면 뭐라고 하시겠어요?</b>“나 할 줄 아는 게 엑셀뿐이야”</div>
+    <div class="ex-box"><b>이 결과로 어떤 고민이 해결되면 제일 좋으시겠어요?</b>내 경험에서 강점 하나만 선명하게 찾고 싶어요</div>
     <div class="ex-box"><b>들어 본 말</b>“네가 정리 좀 해 주라”, “순서 좀 짜 줘”</div>
     <div class="ex-box"><b>장면 하나</b>지난달, 회의실에서 옆 팀 동료가 발표 전날 “순서 좀 봐 줘”라고 부탁했다</div>
     <div class="ex-box"><b>왜 나에게 부탁했을까요?</b>회의 때 내가 정리해서 말해 주는 걸 봤다고 한다</div>
     <div class="ex-box accent"><b>할 때 시간 가는 줄 모르고 즐거웠던 일이 뭐예요?</b>할 말을 고르고 순서 잡기</div>
     <div class="ex-box"><b>반대로, 할 때 제일 싫고 기 빨리는 일은 뭐예요?</b>같은 설명을 처음부터 끝까지 다시 하기</div>
     <div class="ex-box"><b>예상 못한 문제가 생기면, 제일 먼저 뭐부터 해요?</b>일단 원인부터 따져본다</div>
-    <div class="ex-box"><b>도움이 필요한 사람 / 힘든 점</b>발표가 처음인 친구 / 무슨 말부터 해야 할지 몰라요</div>
-    <div class="ex-box"><b>하루에 나를 위해 쓸 수 있는 시간</b>30분 정도 돼요</div>
+    <div class="ex-box"><b>하루에 나를 위해 쓸 수 있는 시간은요?</b>30분 정도 돼요</div>
     <div class="ex-box"><b>찾은 강점을 어디에 제일 써먹고 싶어요?</b>지금 회사·일에서</div>
-    <div class="ex-final">‘사무직 8년’이 이렇게 바뀌었어요<br>나는 할 말을 고르고 순서 잡기로, 발표가 처음인 친구의 ‘무슨 말부터 해야 할지 몰라’ 하는 고민을 덜어 줄 수 있어요.</div>
+    <div class="ex-box"><b>마지막으로, 처방전에서 꼭 궁금한 게 있어요?</b>지금 이직해도 될지, 부업 방향이 궁금해요</div>
+    <div class="ex-final">이렇게 다 채워 보내 주시면<br>근혜뀨가 직접 읽고 맞춤 강점 처방전을 만들어 드려요!</div>
   </div>
 </div>
 
@@ -1254,10 +1192,10 @@
     'f_job', 'f_years', 'f_oneliner', 'f_worry', 'f_goal',
     'f_when', 'f_who', 'f_request', 'f_why',
     'f_star', 'f_drain', 'f_react',
-    'f_target', 'f_pain'
+    'f_question'
   ];
 
-  // 구글 폼 entry는 그대로 유지한다. 화면에서 빠진 칸(f_fun·f_act1~3·f_other)도 빈 값('')으로 보낸다.
+  // 구글 폼 entry는 그대로 유지한다. 화면에서 빠진 칸(f_fun·f_act1~3·f_other·f_target·f_pain)도 빈 값('')으로 보낸다.
   var FORM_TEXT_KEYS = [
     'f_name', 'f_contact',
     'f_job', 'f_years', 'f_oneliner', 'f_worry', 'f_goal',
@@ -1267,11 +1205,11 @@
   ];
 
   var STEP_LABELS = {
-    1: '1단계 · 소개',
+    1: '1단계 · 편하게 소개',
     2: '2단계 · 들어 본 말 체크',
     3: '3단계 · 장면 하나',
     4: '4단계 · 나의 에너지와 일하는 방식',
-    5: '5단계 · 어디에 써먹을까요?'
+    5: '5단계 · 현실 체크'
   };
 
   var PREFIX = 'ggyu_exp_v1_';
@@ -1327,21 +1265,6 @@
     t.classList.add('show');
     clearTimeout(showToast._timer);
     showToast._timer = setTimeout(function () { t.classList.remove('show'); }, 2200);
-  }
-
-  function hasFinalConsonant(word) {
-    if (!word) return false;
-    var trimmed = word.trim();
-    if (!trimmed) return false;
-    var ch = trimmed.charCodeAt(trimmed.length - 1);
-    if (ch < 0xAC00 || ch > 0xD7A3) return false;
-    var jong = (ch - 0xAC00) % 28;
-    return jong !== 0 && jong !== 8; // 8 is ㄹ -> 로
-  }
-
-  function roParticle(word) {
-    if (!word || !word.trim()) return '(으)로';
-    return hasFinalConsonant(word) ? '으로' : '로';
   }
 
   // Build check grids safely with DOM APIs (textContent only)
@@ -1481,151 +1404,9 @@
       if (saved !== null) el.value = saved;
       el.addEventListener('input', function () {
         lsSet(id, el.value);
-        if (id === 'f_star' || id === 'f_target' || id === 'f_pain') updateLiveSentence();
         if (id === 'f_name' || id === 'f_contact') updateSubmitUI();
       });
     });
-  }
-
-  // ---- 내가 도와줄 수 있는 일 (자동 완성) ----
-  // 말끝의 '요' 같은 어미를 떼어 조사가 겹치지 않게 한다 (예: '거요' + '로' -> '거로')
-  function stripPoliteEnding(s) {
-    var t = String(s || '').replace(/\s+/g, ' ').trim();
-    t = t.replace(/[.!?~…]+$/g, '').trim();
-    if (/이에요$/.test(t)) return t.slice(0, -3);
-    if (/예요$/.test(t)) return t.slice(0, -2);
-    if (/이요$/.test(t) && t.length > 2 && hasFinalConsonant(t.slice(0, -2))) return t.slice(0, -2);
-    if (/요$/.test(t) && t.length > 1) {
-      var KEEP = ['중요', '필요', '주요', '자유', '이유', '여유', '소요'];
-      if (KEEP.indexOf(t) < 0) return t.slice(0, -1);
-    }
-    return t;
-  }
-
-  // '고르다' 같은 사전형은 '고르는 일'로 바꿔 '로'와 자연스럽게 잇는다 (ㄹ 탈락 포함)
-  function starNounish(star) {
-    if (!/다$/.test(star) || star.length < 2) return star;
-    var stem = star.slice(0, -1);
-    var code = stem.charCodeAt(stem.length - 1);
-    if (code >= 0xAC00 && code <= 0xD7A3 && ((code - 0xAC00) % 28) === 8) {
-      stem = stem.slice(0, -1);
-    }
-    return stem + '는 일';
-  }
-
-  function starPhrase(star) {
-    var s = star.split(/\s*,\s*/).map(starNounish).join(', ');
-    if (/(로|으로)$/.test(s)) return s;
-    return s + roParticle(s);
-  }
-
-  function targetPhrase(target) {
-    return /의$/.test(target) ? target : (target + '의');
-  }
-
-  var STAR_VERB_TAIL = /(어|아|해|워|여|줘|겨|쳐|봐|와|지|데|대|까|군|면|래|재|서)$/;
-  var STAR_SCENE_TAIL = /(때|땐)$/;
-
-  // '짜 줄 때', '정리하기, 요약하기'처럼 '…로' 문장에 바로 이어 붙이면 어색한 답은 문장 대신 3줄 목록으로 보여준다
-  function starIsAwkward(star) {
-    var isVerb = /다$/.test(star);
-    return (!isVerb && STAR_VERB_TAIL.test(star)) || STAR_SCENE_TAIL.test(star) || /[,、\/]/.test(star);
-  }
-
-  function getSentenceModel() {
-    var rawStar = document.getElementById('f_star').value.trim();
-    var rawTarget = document.getElementById('f_target').value.trim();
-    var rawPain = document.getElementById('f_pain').value.trim();
-    var star = stripPoliteEnding(rawStar);
-    var target = stripPoliteEnding(rawTarget);
-    var pain = stripPoliteEnding(rawPain);
-
-    if (!star || !target || !pain) {
-      var pStar = star ? (starIsAwkward(star) ? star : starPhrase(star)) : '즐거웠던 일로';
-      var pTarget = target ? targetPhrase(target) : '도움이 필요한 사람의';
-      var pPain = pain || '제일 힘든 점';
-      return {
-        mode: 'sentence',
-        star: star ? starPhrase(star) : '',
-        target: target ? targetPhrase(target) : '',
-        pain: pain,
-        text: '나는 ' + pStar + ', ' + pTarget + ' ‘' + pPain + '’ 하는 고민을 덜어 줄 수 있어요.'
-      };
-    }
-
-    var newline = /[\r\n]/.test(rawStar + rawTarget + rawPain);
-    var tooLong = star.length > 26 || target.length > 16 || pain.length > 26;
-    var awkwardStar = starIsAwkward(star);
-    var awkwardTarget = STAR_VERB_TAIL.test(target);
-    var text = '나는 ' + starPhrase(star) + ', ' + targetPhrase(target) + ' ‘' + pain + '’ 하는 고민을 덜어 줄 수 있어요.';
-
-    if (newline || tooLong || awkwardStar || awkwardTarget || text.length > 88) {
-      return {
-        mode: 'list',
-        star: rawStar,
-        target: rawTarget,
-        pain: rawPain,
-        text: '도움이 필요한 사람: ' + rawTarget + '\n힘든 점: ' + rawPain + '\n내가 해줄 수 있는 일: ' + rawStar
-      };
-    }
-
-    return {
-      mode: 'sentence',
-      star: starPhrase(star),
-      target: targetPhrase(target),
-      pain: pain,
-      text: text
-    };
-  }
-
-  function buildSentenceNodes(parent) {
-    parent.textContent = '';
-    var model = getSentenceModel();
-    if (model.mode === 'list') {
-      parent.className = 's-body s-list';
-      [
-        ['도움이 필요한 사람', model.target],
-        ['힘든 점', model.pain],
-        ['내가 해줄 수 있는 일', model.star]
-      ].forEach(function (pair) {
-        var row = document.createElement('div');
-        row.className = 's-row';
-        var k = document.createElement('b');
-        k.textContent = pair[0];
-        var v = document.createElement('span');
-        v.className = 'slot';
-        v.textContent = pair[1];
-        row.appendChild(k);
-        row.appendChild(v);
-        parent.appendChild(row);
-      });
-      return;
-    }
-
-    parent.className = 's-body';
-    function addText(t) { parent.appendChild(document.createTextNode(t)); }
-    function addSlot(val, fallback) {
-      var sp = document.createElement('span');
-      sp.className = val ? 'slot' : 'slot empty';
-      sp.textContent = val || fallback;
-      parent.appendChild(sp);
-    }
-
-    addText('나는 ');
-    addSlot(model.star, '즐거웠던 일로');
-    addText(', ');
-    addSlot(model.target, '도움이 필요한 사람의');
-    addText(' ‘');
-    addSlot(model.pain, '제일 힘든 점');
-    addText('’ 하는 고민을 덜어 줄 수 있어요.');
-  }
-
-  function getPlainSentence() {
-    return getSentenceModel().text;
-  }
-
-  function updateLiveSentence() {
-    buildSentenceNodes(document.getElementById('liveSentence'));
   }
 
   function getFilledRows() {
@@ -1638,9 +1419,9 @@
 
     return [
       ['어떤 일 / 경력', [job, years].filter(Boolean).join(' · ')],
-      ['구체적으로 하는 일', document.getElementById('f_oneliner').value.trim()],
-      ['요즘 답답한 것', document.getElementById('f_worry').value.trim()],
-      ['얻어가고 싶은 것', document.getElementById('f_goal').value.trim()],
+      ['회사·직함 뺀 한 줄', document.getElementById('f_oneliner').value.trim()],
+      ['친구에게 말하는 고민', document.getElementById('f_worry').value.trim()],
+      ['이 결과로 바라는 점', document.getElementById('f_goal').value.trim()],
       ['들어 본 말', checkedPhrases.join(', ')],
       ['장면 하나', [
         document.getElementById('f_when').value.trim(),
@@ -1651,24 +1432,13 @@
       ['즐거웠던 일', document.getElementById('f_star').value.trim()],
       ['기 빨리는 일', document.getElementById('f_drain').value.trim()],
       ['문제 생기면 첫 행동', document.getElementById('f_react').value.trim()],
-      ['도움이 필요한 사람 / 힘든 점', [
-        document.getElementById('f_target').value.trim(),
-        document.getElementById('f_pain').value.trim()
-      ].filter(Boolean).join(' / ')],
       ['하루에 쓸 수 있는 시간', getChoice('f_time')],
-      ['써먹고 싶은 곳', getChoice('f_goal_dir')]
+      ['써먹고 싶은 곳', getChoice('f_goal_dir')],
+      ['꼭 궁금한 것', document.getElementById('f_question').value.trim()]
     ].filter(function (pair) { return Boolean(pair[1]); });
   }
 
   function renderResult() {
-    var job = document.getElementById('f_job').value.trim();
-    var years = document.getElementById('f_years').value.trim();
-    var kicker = (job || years)
-      ? ('‘' + [job, years].filter(Boolean).join(' ') + '’이 이렇게 바뀌었어요')
-      : '내 강점 한 문장이 완성됐어요';
-    document.getElementById('resultKicker').textContent = kicker;
-    document.getElementById('resultSentence').textContent = getPlainSentence();
-
     var rows = getFilledRows();
     var list = document.getElementById('summaryList');
     list.textContent = '';
@@ -1748,27 +1518,18 @@
       var fontMono = '"JetBrains Mono", "Pretendard", monospace';
       var job = document.getElementById('f_job').value.trim();
       var years = document.getElementById('f_years').value.trim();
-      var kicker = (job || years)
-        ? ('‘' + [job, years].filter(Boolean).join(' ') + '’이 이렇게 바뀌었어요')
-        : '내 강점 한 줄 처방 완료';
-      var sentenceModel = getSentenceModel();
-      var sentence = sentenceModel.text;
-      var sentenceIsList = sentenceModel.mode === 'list';
+      var kicker = '작성 완료!';
+      var sentence = '근혜뀨가 직접 읽고\n처방전을 만들어 드릴게요';
 
       // Concise story-ready rows that fit cleanly inside 1080x1920
       var rows = [
-        ['구체적으로 하는 일', [job, years, document.getElementById('f_oneliner').value.trim()].filter(Boolean).join(' · ')],
+        ['경력 / 한 줄', [job, years, document.getElementById('f_oneliner').value.trim()].filter(Boolean).join(' · ')],
         ['즐거웠던 일', document.getElementById('f_star').value.trim()],
         ['기 빨리는 일', document.getElementById('f_drain').value.trim()],
         ['문제 생기면 첫 행동', document.getElementById('f_react').value.trim()],
-        ['도움이 필요한 사람 / 힘든 점', [
-          document.getElementById('f_target').value.trim(),
-          document.getElementById('f_pain').value.trim()
-        ].filter(Boolean).join(' / ')],
-        ['하루에 쓸 수 있는 시간 / 써먹고 싶은 곳', [
-          getChoice('f_time'),
-          getChoice('f_goal_dir')
-        ].filter(Boolean).join(' / ')]
+        ['하루에 쓸 수 있는 시간', getChoice('f_time')],
+        ['써먹고 싶은 곳', getChoice('f_goal_dir')],
+        ['꼭 궁금한 것', document.getElementById('f_question').value.trim()]
       ].filter(function (pair) { return Boolean(pair[1]); });
 
       var canvas = document.createElement('canvas');
@@ -1808,10 +1569,10 @@
 
       // Hero burgundy prescription card
       var heroY = 286;
-      var heroFontSize = sentenceIsList ? 36 : 44;
-      var heroLineH = sentenceIsList ? 50 : 64;
+      var heroFontSize = 44;
+      var heroLineH = 64;
       ctx.font = '800 ' + heroFontSize + 'px ' + fontSans;
-      var sentenceLines = wrapCanvasText(ctx, sentence, TEXT_W - 76).slice(0, sentenceIsList ? 10 : 4);
+      var sentenceLines = wrapCanvasText(ctx, sentence, TEXT_W - 76).slice(0, 4);
       var heroH = 92 + sentenceLines.length * heroLineH + 78;
 
       ctx.save();
@@ -1972,9 +1733,9 @@
     var job = document.getElementById('f_job').value.trim();
     var years = document.getElementById('f_years').value.trim();
     if (job || years) lines.push('일/경력: ' + [job, years].filter(Boolean).join(' '));
-    if (document.getElementById('f_oneliner').value.trim()) lines.push('구체적으로 하는 일: ' + document.getElementById('f_oneliner').value.trim());
-    if (document.getElementById('f_worry').value.trim()) lines.push('요즘 답답한 것: ' + document.getElementById('f_worry').value.trim());
-    if (document.getElementById('f_goal').value.trim()) lines.push('얻어가고 싶은 것: ' + document.getElementById('f_goal').value.trim());
+    if (document.getElementById('f_oneliner').value.trim()) lines.push('한 줄 소개: ' + document.getElementById('f_oneliner').value.trim());
+    if (document.getElementById('f_worry').value.trim()) lines.push('요즘 고민: ' + document.getElementById('f_worry').value.trim());
+    if (document.getElementById('f_goal').value.trim()) lines.push('해결하고 싶은 점: ' + document.getElementById('f_goal').value.trim());
 
     var checked = [];
     for (var i = 0; i < PHRASES.length; i++) {
@@ -1994,17 +1755,9 @@
     if (document.getElementById('f_drain').value.trim()) lines.push('기 빨리는 일: ' + document.getElementById('f_drain').value.trim());
     if (document.getElementById('f_react').value.trim()) lines.push('문제 생기면 첫 행동: ' + document.getElementById('f_react').value.trim());
 
-    var help = [
-      document.getElementById('f_target').value.trim(),
-      document.getElementById('f_pain').value.trim()
-    ].filter(Boolean).join(' / ');
-    if (help) lines.push('도움이 필요한 사람 / 힘든 점: ' + help);
     if (getChoice('f_time')) lines.push('하루에 쓸 수 있는 시간: ' + getChoice('f_time'));
     if (getChoice('f_goal_dir')) lines.push('써먹고 싶은 곳: ' + getChoice('f_goal_dir'));
-
-    lines.push('');
-    lines.push('내 강점 한 문장:');
-    lines.push(getPlainSentence());
+    if (document.getElementById('f_question').value.trim()) lines.push('처방전에서 꼭 궁금한 것: ' + document.getElementById('f_question').value.trim());
 
     var priv = [];
     for (var j = 0; j < PRIVACY_OPTS.length; j++) {
@@ -2040,7 +1793,6 @@
       document.getElementById('progressFill').style.width = ((currentStep / TOTAL_INPUT_STEPS) * 100) + '%';
       nextBtn.textContent = currentStep === 5 ? '결과 카드 보기' : '다음';
       if (currentStep === 3) renderPickedPhrases();
-      if (currentStep === 5) updateLiveSentence();
     } else {
       prog.classList.remove('show');
       dock.style.display = 'none';
@@ -2089,8 +1841,8 @@
 
   function collectSubmitParams() {
     var p = new URLSearchParams();
-    // FORM_ENTRIES 25개 키를 그대로 다 보낸다. 화면에서 빠진 칸(f_fun·f_act1~3·f_other)은 ''로 간다.
-    // 새 칸(f_drain·f_react·f_time·f_goal_dir)은 전체 요약(entry.1272642723) 문구 안에 들어간다.
+    // FORM_ENTRIES 25개 키를 그대로 다 보낸다. 화면에서 빠진 칸(f_fun·f_act1~3·f_other·f_target·f_pain)은 ''로 간다.
+    // 새 칸(f_drain·f_react·f_time·f_goal_dir·f_question)은 전체 요약(entry.1272642723) 문구 안에 들어간다.
     FORM_TEXT_KEYS.forEach(function (id) {
       var el = document.getElementById(id);
       p.append('entry.' + FORM_ENTRIES[id], el ? el.value.trim() : '');
@@ -2101,7 +1853,7 @@
     }
     p.append('entry.' + FORM_ENTRIES.phrases, phrases.join(', '));
 
-    // 스스로 확인 체크 3가지는 화면에서 빠졌지만 구글 폼 entry는 그대로 빈 값으로 보낸다
+    // 스스로 확인 체크 3가지와 자동 문장은 화면에서 빠졌지만 구글 폼 entry는 그대로 빈 값으로 보낸다
     p.append('entry.' + FORM_ENTRIES.selfChecks, '');
 
     var privs = [];
@@ -2110,7 +1862,7 @@
     }
     p.append('entry.' + FORM_ENTRIES.privacy, privs.join(' / '));
 
-    p.append('entry.' + FORM_ENTRIES.sentence, getPlainSentence());
+    p.append('entry.' + FORM_ENTRIES.sentence, '');
     p.append('entry.' + FORM_ENTRIES.summary, buildCopyText());
     p.append('entry.' + FORM_ENTRIES.submittedAt, formatSubmitTime(new Date()));
     return p;
@@ -2240,6 +1992,8 @@
     for (var k = 0; k < PRIVACY_OPTS.length; k++) lsRemove('priv_' + k);
     lsRemove('f_time');
     lsRemove('f_goal_dir');
+    lsRemove('f_target');
+    lsRemove('f_pain');
     lsRemove('submitted_at');
     lsRemove('submitted_hash');
     lsRemove('cur_step');
@@ -2248,7 +2002,6 @@
     buildCheckList('privacyGrid', PRIVACY_OPTS, 'priv_', updateSubmitUI);
     buildSingleSelects();
     updatePhraseCount();
-    updateLiveSentence();
     updateSubmitUI();
     document.getElementById('resetModal').classList.remove('open');
     goToStep(0);
@@ -2261,7 +2014,6 @@
   buildSingleSelects();
   loadFields();
   updatePhraseCount();
-  updateLiveSentence();
   updateSubmitUI();
 
   document.getElementById('prevBtn').addEventListener('click', function () { goToStep(currentStep - 1); });
