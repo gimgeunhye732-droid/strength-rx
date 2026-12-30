@@ -707,6 +707,12 @@
     margin-bottom: 14px;
     text-align: center;
   }
+  .submit-card .submit-identity {
+    text-align: left;
+    margin-bottom: 14px;
+  }
+  .submit-card .submit-identity .field { margin-bottom: 12px; }
+  .submit-card .submit-identity .field:last-child { margin-bottom: 0; }
   .submit-card .submit-status {
     margin: 10px 0 0;
     font-size: 12.5px;
@@ -1090,6 +1096,16 @@
   <!-- Step 6: Result Receipt Card -->
   <section class="step" data-step="6">
     <div class="card submit-card" id="submitCard">
+      <div class="submit-identity">
+        <div class="field">
+          <label class="label" for="f_name">이름 (또는 닉네임)</label>
+          <input id="f_name" type="text" placeholder="예) 김근혜" autocomplete="name">
+        </div>
+        <div class="field">
+          <label class="label" for="f_contact">연락처 (전화번호 또는 인스타 ID)</label>
+          <input id="f_contact" type="text" placeholder="예) 010-1234-5678 또는 @insta">
+        </div>
+      </div>
       <button type="button" class="btn btn-primary" id="submitFormBtn">근혜뀨에게 제출하기</button>
       <p class="submit-status" id="submitStatus">누르면 적어 주신 내용이 근혜뀨한테 자동으로 전달돼요.</p>
     </div>
@@ -1206,6 +1222,7 @@
   ];
 
   var FIELD_IDS = [
+    'f_name', 'f_contact',
     'f_job', 'f_years', 'f_oneliner', 'f_worry', 'f_goal',
     'f_when', 'f_who', 'f_request', 'f_why', 'f_fun',
     'f_act1', 'f_act2', 'f_act3', 'f_star', 'f_other',
@@ -1229,6 +1246,8 @@
   var FORM_ACTION_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScAzrHz2q0OZVliw9CPzonhi2RjokvyA8ff3_Yd0l3QNK7goQ/formResponse';
   var FORM_FBZX = '2692379912260772946';
   var FORM_ENTRIES = {
+    f_name: '934191587',
+    f_contact: '1332112261',
     f_job: '1690958314',
     f_years: '49177201',
     f_oneliner: '2096988788',
@@ -1415,6 +1434,7 @@
       el.addEventListener('input', function () {
         lsSet(id, el.value);
         if (id === 'f_star' || id === 'f_target' || id === 'f_pain') updateLiveSentence();
+        if (id === 'f_name' || id === 'f_contact') updateSubmitUI();
       });
       if (el.classList.contains('act-target')) {
         el.addEventListener('focus', function () { lastActField = el; });
@@ -1792,6 +1812,8 @@
 
   function buildCopyText() {
     var lines = ['[내 경험 쪼개기 · 강점스튜디오 뀨]'];
+    if (document.getElementById('f_name').value.trim()) lines.push('이름: ' + document.getElementById('f_name').value.trim());
+    if (document.getElementById('f_contact').value.trim()) lines.push('연락처: ' + document.getElementById('f_contact').value.trim());
     var job = document.getElementById('f_job').value.trim();
     var years = document.getElementById('f_years').value.trim();
     if (job || years) lines.push('일/경력: ' + [job, years].filter(Boolean).join(' '));
